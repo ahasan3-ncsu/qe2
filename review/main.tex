@@ -1,4 +1,4 @@
-\documentclass{article}
+\documentclass[11pt]{article}
 \usepackage[margin=1in]{geometry}
 \usepackage{graphicx, booktabs, subcaption}
 \usepackage{amsmath, amssymb}
@@ -62,23 +62,6 @@ pre-equilibrated by MC/MD
 peak of potential energy as a func of z coordinate, gb width=peak width
 liquid al-5.5\%mg close to solidus line
 
-\begin{figure}
-	\begin{subfigure}{0.60\textwidth}
-		\centering
-		\includegraphics[height=5.5cm]{images/fig1a.jpg}
-		\caption{}
-		\label{fig:1a}
-	\end{subfigure}
-	\begin{subfigure}{0.39\textwidth}
-		\centering
-		\includegraphics[height=5.5cm]{images/fig1b.jpg}
-		\caption{}
-		\label{fig:1b}
-	\end{subfigure}
-	\caption{}
-	\label{fig:1}
-\end{figure}
-
 \subsection{Results and analysis}
 high-angle excess energy Sig17 - 488 mJ/m2
 kite-shape structural units
@@ -89,6 +72,53 @@ dislocation theory of GBs?
 dislocation lines parallel to 110 direction
 Frank formula?
 distance between parallel GB dislocations?
+
+\begin{figure}
+	\begin{subfigure}{0.59\textwidth}
+		\centering
+		\includegraphics[height=5cm]{images/fig1a.jpg}
+		\caption{}
+		\label{fig:1a}
+	\end{subfigure}
+	\begin{subfigure}{0.39\textwidth}
+		\centering
+		\includegraphics[height=5cm]{images/fig1b.jpg}
+		\caption{}
+		\label{fig:1b}
+	\end{subfigure}
+	\caption{}
+	\label{fig:1}
+\end{figure}
+
+Mg segregated
+equi. segregation profiles - averaging atomic fraction of Mg over thin layers
+parallel to the GB - over multiple snapshots after thermodynamic equil.
+segregation much stronger at high-angle
+segregation peak decreases with increasing temperature
+21at.\% for high-angle, 7at.\% for low-angle
+premelting transformation (more than 850 K) - peak broadens near melting
+temperature
+860-870 - premelted GB extends over the entire simulation block - bulk liquid
+phase - solidus temperature - 865 pm 5 K
+low-angle didn't premelt - could be overheated as well - dislocation network
+intact - highly disordered dislocation cores
+
+\begin{figure}
+	\begin{subfigure}{0.49\textwidth}
+		\centering
+		\includegraphics[height=8cm]{images/fig2a.jpg}
+		\caption{}
+		\label{fig:2a}
+	\end{subfigure}
+	\begin{subfigure}{0.49\textwidth}
+		\centering
+		\includegraphics[height=8cm]{images/fig2b.jpg}
+		\caption{}
+		\label{fig:2b}
+	\end{subfigure}
+	\caption{}
+	\label{fig:2}
+\end{figure}
 
 \begin{figure}
 	\begin{subfigure}{0.49\textwidth}
@@ -107,6 +137,11 @@ distance between parallel GB dislocations?
 	\label{fig:3}
 \end{figure}
 
+amount of segregation - normalized by area - nm-2 - over multiple snapshots
+\begin{align}
+	[N_{Mg}] = N_{Mg} - N \frac{N_{Mg}^{'}}{N^{'}}
+\end{align}
+
 \begin{figure}
 	\begin{subfigure}{0.49\textwidth}
 		\centering
@@ -123,6 +158,13 @@ distance between parallel GB dislocations?
 	\caption{}
 	\label{fig:4}
 \end{figure}
+
+alternative measure of segregation - Langmuir-McLean segregation isotherm
+Gaussian width centered at the concentration peak
+\begin{align}
+	\frac{c_{gb}}{\alpha - c_{gb}} = \frac{c}{1 - c}
+	\exp \bigg( - \frac{F_s}{kT} \bigg)
+\end{align}
 
 \begin{figure}
 	\begin{subfigure}{0.49\textwidth}

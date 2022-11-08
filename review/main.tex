@@ -21,6 +21,7 @@ grain-boundary diffusion in Al-Mg alloys"}
 \subsection{Molecular dynamics}
 Molecular dynamics is a computer simulation technique where the time evolution
 of a set of interacting atoms is calculated using equations of motion.
+\cite{ercolessi}
 
 Newton's law
 \begin{align}
@@ -42,13 +43,13 @@ where
 	n_i = \sum_{\substack{j=1\\j\ne i}}^N \rho(r_{ij})
 \end{align}
 
-Finnis-Sinclair potential
+Finnis-Sinclair potential \cite{fs}
 \begin{align}
 	V_i = \frac{1}{2} \sum_{\substack{j=1\\j \ne i}}^N \phi_{ij} (r_{ij}) +
 	F_i \bigg( \sum_{\substack{j=1\\j \ne i}}^N \rho_{ij} (r_{ij}) \bigg)
 \end{align}
 
-Velocity-Verlet scheme
+Velocity-Verlet scheme \cite{verlet, tuckerman}
 \begin{align}
 	\bm{r}(t+\Delta t)
 	&= \bm{r}(t) + \bm{v}(t)\Delta t + (1/2)\bm{a}(t)\Delta t^2 \\
@@ -59,6 +60,7 @@ Velocity-Verlet scheme
 	\bm{v}(t+\Delta t)
 	&= \bm{v}(t+\Delta t/2) + (1/2)\bm{a}(t+\Delta t) \Delta t
 \end{align}
+\cite{hoover}
 
 \subsection{Monte Carlo simulations}
 
@@ -313,5 +315,8 @@ activation energy, seg. reduces anisotropy, high-angle vs low-angle
 
 \section{Conclusions}
 
+
+\bibliographystyle{unsrt}
+\bibliography{ref.bib}
 
 \end{document}

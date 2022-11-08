@@ -1,7 +1,7 @@
 \documentclass[11pt]{article}
 \usepackage[margin=1in]{geometry}
 \usepackage{graphicx, booktabs, subcaption}
-\usepackage{amsmath, amssymb}
+\usepackage{amsmath, amssymb, bm}
 
 \title{A review on ``Atomistic study of grain-boundary segregation and
 grain-boundary diffusion in Al-Mg alloys"}
@@ -19,6 +19,31 @@ grain-boundary diffusion in Al-Mg alloys"}
 
 \section{Theory}
 \subsection{Molecular dynamics}
+Molecular dynamics is a computer simulation technique where the time evolution
+of a set of interacting atoms is calculated using equations of motion.
+
+Newton's law
+\begin{align}
+	\bm{F}_i = m \bm{a}_i = m \frac{d^2 \bm{r}_i}{dt^2}
+\end{align}
+
+Velocity-Verlet scheme
+\begin{align}
+	\bm{r}(t+\Delta t)
+	&= \bm{r}(t) + \bm{v}(t)\Delta t + (1/2)\bm{a}(t)\Delta t^2 \\
+	\bm{v}(t+\Delta t/2)
+	&= \bm{v}(t) + (1/2)\bm{a}(t)\Delta t \\
+	\bm{a}(t+\Delta t)
+	&= -(1/m)\nabla V (\bm{r}(t+\Delta t)) \\
+	\bm{v}(t+\Delta t)
+	&= \bm{v}(t+\Delta t/2) + (1/2)\bm{a}(t+\Delta t) \Delta t
+\end{align}
+
+Finnis-Sinclair potential
+\begin{align}
+	E_i = F_{\alpha} \bigg( \sum_{j \ne i} \rho_{\alpha \beta} (r_{ij})
+	\bigg) + \frac{1}{2} \sum_{j \ne i} \phi_{\alpha \beta} (r_{ij})
+\end{align}
 
 \subsection{Monte Carlo simulations}
 

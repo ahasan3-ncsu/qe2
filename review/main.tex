@@ -26,11 +26,26 @@ Newton's law
 \begin{align}
 	\bm{F}_i = m \bm{a}_i = m \frac{d^2 \bm{r}_i}{dt^2}
 \end{align}
-
 Forces are derived from the gradients of the potential with respect to atomic
 displacements.
 \begin{align}
 	\bm{F}_i = - \nabla_{\bm{r}_i} V(\bm{r}_1,\ldots,\bm{r}_N)
+\end{align}
+
+Many-body potentials for metals
+\begin{align}
+	V = \frac{1}{2} \sum_{i=1}^N \sum_{\substack{j=1\\j\ne i}}^N
+		\phi(r_{ij}) + \sum_{i=1}^N F_i(n_i) = \sum_{i=1}^N V_i
+\end{align}
+where
+\begin{align}
+	n_i = \sum_{\substack{j=1\\j\ne i}}^N \rho(r_{ij})
+\end{align}
+
+Finnis-Sinclair potential
+\begin{align}
+	V_i = \frac{1}{2} \sum_{\substack{j=1\\j \ne i}}^N \phi_{ij} (r_{ij}) +
+	F_i \bigg( \sum_{\substack{j=1\\j \ne i}}^N \rho_{ij} (r_{ij}) \bigg)
 \end{align}
 
 Velocity-Verlet scheme
@@ -43,12 +58,6 @@ Velocity-Verlet scheme
 	&= -(1/m)\nabla V (\bm{r}(t+\Delta t)) \\
 	\bm{v}(t+\Delta t)
 	&= \bm{v}(t+\Delta t/2) + (1/2)\bm{a}(t+\Delta t) \Delta t
-\end{align}
-
-Finnis-Sinclair potential
-\begin{align}
-	E_i = F_{\alpha} \bigg( \sum_{j \ne i} \rho_{\alpha \beta} (r_{ij})
-	\bigg) + \frac{1}{2} \sum_{j \ne i} \phi_{\alpha \beta} (r_{ij})
 \end{align}
 
 \subsection{Monte Carlo simulations}

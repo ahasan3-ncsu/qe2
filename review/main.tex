@@ -128,12 +128,22 @@ where $t$ is the elapsed time, $\langle x^2 \rangle$ and $D_x$ are the mean
 squared displacement and the diffusion coefficient of the atoms in the $x$
 direction. For MD simulations dealing with finite time, $D_x = \frac{\langle
 x^2 \rangle}{2\Delta t}$ can be used to estimate the diffusion coefficient
-\cite{rapaport}.
+where $\Delta t$ is the simulation time over which the mean squared
+displacement is calculated \cite{rapaport}.
 
-Arrhenius equation \cite{laidler}
+The diffusion coefficients for metallic systems are known to vary with
+temperature according to the Arrhenius equation \cite{le}.
 \begin{align}
-	D = D_0 \exp \bigg( - \frac{E}{kT} \bigg)
+	D = D_0 \exp \bigg( - \frac{E_a}{k_B T} \bigg)
 \end{align}
+where $D_0$ and $E_a$ are temperature independant constants, and $T$ is
+temperature. Arrhenius originally proposed this equation for reaction rates,
+and argued that the constant $E_a$ should be considered as an energy barrier
+(activation energy) for the reaction. The fraction of particles having more
+than $E_a$ kinetic energy can then be calculated from a Maxwell-Boltzmann
+distribution, and its proportional to $e^{- \frac{E_a}{k_B T}}$ \cite{laidler}.
+This equation can be used for modeling the temperature variation of diffusion
+coefficients as well.
 
 
 \section{Summary of the article}

@@ -114,8 +114,8 @@ gibbs, kaplan}.
 Lastly, a semi-grand ensemble has a fixed total number of particles, but the
 concentrations of different types of particles in the system can change. In a
 semi-grand ensemble, the differences among chemical potentials of the particle
-species $\delta \mu$ are controlled. Semi-grand ensembles can represent systems
-at fixed volume ($\delta \mu VT$) and at fixed pressure ($\delta \mu PT$)
+species $\Delta \mu$ are constant. Semi-grand ensembles can represent systems
+at fixed volume ($\Delta \mu VT$) and at fixed pressure ($\Delta \mu PT$)
 \cite{kofke, sadigh}.
 
 \subsection{Monte Carlo simulations}
@@ -181,18 +181,15 @@ coefficients as well.
 
 
 \section{Summary of the article}
-MD of GB segregation and difffusion
-Al-Mg system
-Al-5.5at.\%Mg
-Two representative GBs - one high-angle, one low-angle
-high-angle - closely spaced structural units
-low-angle - discrete dislocations, probe dislocation segregation effect and
-dislocation pipe diffusion
-Mg clusters in the high-angle GB
-elongated shapes similar to linear atomic chains
-diffusivities and arrhenius params for GB diffusion
+Hybrid MC/MD simulations are performed in the article of interest to examine
+grain boundary segregation and diffusion in Al-5.5at.\%Mg alloy. Two
+representative grain boundaries, one high-angle tilt GB and one low-angle twist
+GB, are selected for this purpose.
 
 \subsection{Methodology}
+For simulating the atomic interactions in the Al-My system, a Finnis-Sinclair
+potential developed by Mendelev et al. is used \cite{mendelev}.
+
 Finnis-Sinclair potential by Mendelev et al.
 accurate description of Al-rich part of the phase diagram
 LAMMPS for molecular statics, dynamics and monte carlo

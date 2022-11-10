@@ -20,9 +20,9 @@ grain-boundary diffusion in Al-Mg alloys"}
 
 \section{Theory}
 This section aims to provide brief theoretical background necessary to
-understand the article of interest. Simplified explanations of molecular
-dynamics, Monte Carlo simulations, grain boundary structure and energies, grain
-boundary segregation, and diffusion follow.
+understand the article of interest. Simplified descriptions of molecular
+dynamics, Monte Carlo simulations, statistical ensembles, grain boundary
+structure and energies, grain boundary segregation, and diffusion follow.
 
 \subsection{Molecular dynamics}
 Molecular dynamics (MD) is a computer simulation technique where the time
@@ -93,9 +93,43 @@ computes new positions and velocities in the following way.
 \end{align}
 where $\bm{r}, \bm{v}, \bm{a}$ represent the position, velocity, and
 acceleration of an atom as a function of time, and $\Delta t$ represents the
-time step \cite{verlet, tuckerman}.
+timestep \cite{verlet, tuckerman}.
+
+\subsection{Statistical ensembles}
+A statistical ensemble is a large number (in the limit, infinite) of copies of
+a system where a small number of properties of the system and each of its
+copies are controlled \cite{landau}.
+
+In a microcanonical (NVE) ensemble, the conserved properties are the total
+number of particles $N$, the volume of the system $V$, and the total energy of
+the system $E$. In a canonical (NVT) ensemble, the total of number of particles
+$N$, the volume $V$, and the system temperature $T$ are specified. An
+isobaric-isothermal (NPT) ensemble is defined by the constant pressure of the
+system $P$ along with temperature $T$, and the total number of particles $N$. A
+grand canonical ensemble ($\mu$VT) is an ensemble where neither the total
+number of particles nor the energy is constant. The fixed quantities in such an
+ensemble is the temperature $T$ and chemical potential $\mu$ \cite{landau,
+gibbs, kaplan}.
+
+Lastly, a semi-grand ensemble has a fixed total number of particles, but the
+concentrations of different types of particles in the system can change. In a
+semi-grand ensemble, the differences among chemical potentials of the particle
+species $\delta \mu$ are controlled. Semi-grand ensembles can represent systems
+at fixed volume ($\delta \mu VT$) and at fixed pressure ($\delta \mu PT$)
+\cite{kofke, sadigh}.
 
 \subsection{Monte Carlo simulations}
+write here
+why MC?
+MD sampling limited by slow translational dynamics, e.g., interdiffusion in
+metal alloys
+gcmc - GCMC and MC
+GCMC - insert and delete
+MC - translate and rotate
+atom/swap - default and semi-grand
+default - swap atoms in the simplest sense - no change in composition
+semi-grand - swap to another type - change in composition
+metropolis criterion
 
 \subsection{Grain boundary structure and energies}
 
@@ -116,7 +150,7 @@ $\frac{\partial \varphi}{\partial t} = D \nabla^2 \varphi$ can be derived
 Fick's first law assuming the conservation of mass and a constant diffusion
 coefficient $D$ for the related entity \cite{poirier}.
 
-Einstein derived the space distribution of particles (which is just Fick's
+Einstein derived the spatial distribution of particles (which is just Fick's
 second law) with diffusion coefficient defined on a microscopic basis in his
 famous 1905 paper on Brownian motion \cite{einstein, philibert}. This enables
 us to write diffusion coefficients in terms of mean squared displacements of

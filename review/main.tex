@@ -227,9 +227,9 @@ the width is $\delta = 1 \; \text{nm}$, and for the low-angle GB, it is $\delta
 squared displacement values over a period $\Delta t$ ranging from 0.03 ns to
 120 ns. The GB diffusion coefficients $D_x$ and $D_y$ for both Al and Mg are
 then calculated using the Einstein relation (the GB is parallel to the $x-y$
-plane). Al self-diffusion coefficient in pure Al and diffusion coefficients of
-Al and Mg in the liquid Al-5.5\%Mg are also calculated utilizing MD simulations
-for comparison.
+plane). Al GB self-diffusion coefficient in pure Al and diffusion coefficients
+of Al and Mg in the liquid Al-5.5\%Mg are also calculated utilizing MD
+simulations for comparison.
 
 \subsection{Results and analysis}
 After equilibration, the excess energy of the $\Sigma 17$ GB is found to be
@@ -418,22 +418,37 @@ increases with cluster size and decreases with temperature.
 \end{figure}
 
 The results of the diffusion calculations are summarized in Figure \ref{fig:9}.
+For the high-angle GB, the Al GB self-diffusion coefficient is found to be
+greater than Al GB diffusion coefficient in the alloy, which in turn is greater
+than Mg GB diffusion coefficient. In the low-angle GB, Al and Mg GB diffusion
+coefficients are similar and both are lower than Al self-diffusion coefficient.
+The diffusion coefficients follow the Arrhenius equation for all temperatures
+below the solidus temperature. Diffusion anisotropy is observed for Al
+self-diffusion coefficient. Diffusion along the tilt axis is found to be faster
+than that of the direction perpendicular to the tilt axis. This trend is also
+observed in Cu and Cu-Ag alloys \cite{suzuki, divinski}. In the Al-Mg alloy,
+the anisotropy for Al GB diffusion is smaller and it is nonexistent for Mg GB
+diffusion.
 
-Al gb self-diffusion > Al gb diffusion in the alloy > Mg gb diffusion in the
-alloy
-high-angle = above trend
-low-angle = Al and Mg diffuse approximately at the same rate
-below the solidus temp - followsarrhenius relation
-Mg segregation reduces/eliminates diffusion anisotropy in high-angle GB
-In pure Al, diffusion along the tilt axis > direction normal to tilt axis (is
-this direction on GB plane?)
-anisotropy of Al GB diffusion in the alloy is smaller
-Mg diffusion is independent of the direction
-why is there eccentricity of the clusters then???
-converging behavior of Arrhenius lines
-above solidus, below Al melting - liquid layer
-the trends are a result of the nature of atomic interactions rather than the
-details of the GB structures
+Since Figure \ref{fig:9} is a $\log D$ vs. $1/T$ diagram, the absolute value of
+the slopes are proportional to activation energies. The trend in activation
+energies is $E_{Al-self} < E_{Al-alloy} < E_{Mg-alloy}$. This explains the GB
+diffusion retardation due to Mg segregation. Also, the retardation effect is
+expected to be less at higher temperatures since the Mg concentration in the GB
+decreases with increasing temperature. This is corrborated by the convergent
+behavior of the Arrhenius lines.
+
+Additionally, Al GB self-diffusion coefficients are calculated at temperatures
+between the alloy solidus temperature and the Al melting point. A liquid
+layer-like highly disordered structure is observed in the GB. This is
+associated with the upward deviation of the Al GB self-diffusion coefficient
+from the Arrhenius behavior. From the liquid simulations, it is observed that
+the diffusion coefficient of Al in pure Al is higher than the diffusion
+coefficient of Al in the liquid alloy. The Mg diffusion in the liquid alloy is
+slower than that of Al. This trend is similar to the GB diffusion behavior.
+Therefore, the underlying cause of the qualitative behavior of the GB diffusion
+is the nature of atomic interactions rather than the details of the GB
+structures.
 
 \begin{figure}
 	\centering
@@ -441,6 +456,11 @@ details of the GB structures
 	\caption{}
 	\label{fig:9}
 \end{figure}
+
+{\color{red}
+Mg segregation reduces/eliminates diffusion anisotropy in high-angle GB
+why is there eccentricity of the clusters then???
+}
 
 \subsection{Discussion and conclusions}
 Why only two GBs? - computationally expensive

@@ -131,9 +131,7 @@ default - swap atoms in the simplest sense - no change in composition
 semi-grand - swap to another type - change in composition
 metropolis criterion
 
-\subsection{Grain boundary structure and energies}
-
-\subsection{Grain boundary segregation}
+\subsection{Grain boundary structure, energies and segregation}
 \begin{align}
 	\frac{c_{gb}}{\alpha - c_{gb}} = \frac{c}{1 - c}
 	\exp \bigg( - \frac{F_s}{kT} \bigg)
@@ -193,15 +191,15 @@ description of Al-rich part of the phase diagram \cite{mendelev}. LAMMPS is
 used to perform MC and MD simulations \cite{lammps}. Structural analysis of the
 simulated systems and visualization are done in OVITO \cite{ovito}.
 
-The high-angle tilt GB has a misorientation angle of $61.93^{\circ}$. About
-$1.97 \times 10^6$ atoms are simulated in a $11.79 \times 11.73 \times 23.67
-\; \text{nm}^3$ simulation box for this $\Sigma 17(530)[001]$ high-angle GB
-structure. The low-angle GB is a $\Sigma 3601(001)$ twist boundary, and it has
-a misoerientation angle of $1.91^{\circ}$. About $1.72 \times 10^6$ atoms are
-simulated in a $24.27 \times 24.27 \times 48.56 \; \text{nm}^3$ simulation
-block in this case. For both GB systems, periodic boundary conditions are
-imposed. $\gamma$-surface method is then used to obtain the closest
-approximation of the ground state of the GBs \cite{mishin}.
+The high-angle symmetrical tilt GB has a misorientation angle of
+$61.93^{\circ}$. About $1.97 \times 10^6$ atoms are simulated in a $11.79
+\times 11.73 \times 23.67 \; \text{nm}^3$ simulation box for this $\Sigma
+17(530)[001]$ high-angle GB structure. The low-angle GB is a $\Sigma 3601(001)$
+twist boundary, and it has a misoerientation angle of $1.91^{\circ}$. About
+$1.72 \times 10^6$ atoms are simulated in a $24.27 \times 24.27 \times 48.56 \;
+\text{nm}^3$ simulation block in this case. For both GB systems, periodic
+boundary conditions are imposed. $\gamma$-surface method is then used to obtain
+the closest approximation of the ground state of the GBs \cite{mishin}.
 
 To thermodynamically equilibrate the Al-5.5at.\%Mg alloy, a hybrid MC/MD
 algorithm is implemented in the semi-grand NPT ensemble. The composition is
@@ -225,6 +223,19 @@ Al and Mg in the liquid Al-5.5\%Mg are also calculated utilizing MD simulations
 for comparison.
 
 \subsection{Results and analysis}
+After equilibration, the excess energy of the $\Sigma 17$ GB is found to be
+$488 \; \text{mJ m}^{-2}$. This high-angle GB structure comprises kite-like
+structural units at 0 K. These shapes are also observed in Cu and Ni
+\cite{kojuSolute, sun}. The rows of these structural units can be thought of as
+closely spaced edge dislocations forming the GB.
+
+The low-angle $\sigma 3601$ GB has a smaller excess energy of $127 \; \text{mJ
+m}^{-2}$. This GB exhibits discrete dislocation network of screw dislocations.
+These dislocation lines are parallel to the $\langle 110 \rangle$ family of
+directions and have a Burgers vector $\bm{b} = \frac{1}{2} \langle 110
+\rangle$. It is observed that the dislocation spacing in the GB follow the
+Frank formula.
+
 high-angle excess energy Sig17 - 488 mJ/m2
 kite-shape structural units
 closely spaced edge dislocations - common to FCC metals

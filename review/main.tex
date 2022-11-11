@@ -190,8 +190,8 @@ GB, are selected for this purpose.
 For simulating the atomic interactions in the Al-My system, a Finnis-Sinclair
 potential developed by Mendelev et al. is used since it provides an accurate
 description of Al-rich part of the phase diagram \cite{mendelev}. LAMMPS is
-used to perform the hybrid MC/MD simulations \cite{lammps}. Structural analysis
-of the simulated systems and visualization are done in OVITO \cite{ovito}.
+used to perform MC and MD simulations \cite{lammps}. Structural analysis of the
+simulated systems and visualization are done in OVITO \cite{ovito}.
 
 The high-angle tilt GB has a misorientation angle of $61.93^{\circ}$. About
 $1.97 \times 10^6$ atoms are simulated in a $11.79 \times 11.73 \times 23.67
@@ -200,18 +200,29 @@ structure. The low-angle GB is a $\Sigma 3601(001)$ twist boundary, and it has
 a misoerientation angle of $1.91^{\circ}$. About $1.72 \times 10^6$ atoms are
 simulated in a $24.27 \times 24.27 \times 48.56 \; \text{nm}^3$ simulation
 block in this case. For both GB systems, periodic boundary conditions are
-imposed.
+imposed. $\gamma$-surface method is then used to obtain the closest
+approximation of the ground state of the GBs \cite{mishin}.
 
-$\gamma$-surface method
+To thermodynamically equilibrate the Al-5.5at.\%Mg alloy, a hybrid MC/MD
+algorithm is implemented in the semi-grand NPT ensemble. The composition is
+maintained by adjusting the chemical potential difference of Al and Mg. The MC
+steps are followed by MD steps with an integration timestep of 2 fs. The
+temperature of the system is varies from 350 K to 926 K.
 
-Gamma-surface method: is this a molecular static method?
-hhybrid mc/md algo - semi-grand canonical NPT ensemble
-imposed chemical potential difference - desired chemical composition
-simulation temp. 350 - 926
-diffusion studied by NPT - 400 - 926
-pre-equilibrated by MC/MD
-peak of potential energy as a func of z coordinate, gb width=peak width
-liquid al-5.5\%mg close to solidus line
+After equilibration, MD simulations are run in NPT ensembles to calculate
+diffusion coefficients. Temperature is varied from 400 K to 926 K for this
+purpose. Since GB positions can vary due to thermal fluctuations, the
+instantaneous GB position is tracked by locating the peak of the potential
+energy as a function of the coordinate normal to the grain boundary. The width
+of the GB is defined from observing the peak widths. For the high-angle GB,
+the width is $\delta = 1 \; \text{nm}$, and for the low-angle GB, it is $\delta
+= 1.5 \; \text{nm}$. To compute the GB diffusion coeffficients, the mean
+squared displacement values over a period $\Delta t$ ranging from 0.03 ns to
+120 ns. The GB diffusion coefficients $D_x$ and $D_y$ for both Al and Mg are
+then calculated using the Einstein relation (the GB is parallel to the $x-y$
+plane). Al self-diffusion coefficient in pure Al and diffusion coefficients of
+Al and Mg in the liquid Al-5.5\%Mg are also calculated utilizing MD simulations
+for comparison.
 
 \subsection{Results and analysis}
 high-angle excess energy Sig17 - 488 mJ/m2

@@ -188,19 +188,22 @@ GB, are selected for this purpose.
 
 \subsection{Methodology}
 For simulating the atomic interactions in the Al-My system, a Finnis-Sinclair
-potential developed by Mendelev et al. is used \cite{mendelev}.
+potential developed by Mendelev et al. is used since it provides an accurate
+description of Al-rich part of the phase diagram \cite{mendelev}. LAMMPS is
+used to perform the hybrid MC/MD simulations \cite{lammps}. Structural analysis
+of the simulated systems and visualization are done in OVITO \cite{ovito}.
 
-Finnis-Sinclair potential by Mendelev et al.
-accurate description of Al-rich part of the phase diagram
-LAMMPS for molecular statics, dynamics and monte carlo
-ovito for visualization
-Sig17 - 61.93
-reciprocal density of coincident sites
-wtf is a tilt axis?
-Sig3601 twist - 1.91
-11.79 x 11.73 x 23.67 - high-angle
-24.27 x 24.27 x 48.56 - low-angle
-periodic boundary conditions
+The high-angle tilt GB has a misorientation angle of $61.93^{\circ}$. About
+$1.97 \times 10^6$ atoms are simulated in a $11.79 \times 11.73 \times 23.67
+\; \text{nm}^3$ simulation box for this $\Sigma 17(530)[001]$ high-angle GB
+structure. The low-angle GB is a $\Sigma 3601(001)$ twist boundary, and it has
+a misoerientation angle of $1.91^{\circ}$. About $1.72 \times 10^6$ atoms are
+simulated in a $24.27 \times 24.27 \times 48.56 \; \text{nm}^3$ simulation
+block in this case. For both GB systems, periodic boundary conditions are
+imposed.
+
+$\gamma$-surface method
+
 Gamma-surface method: is this a molecular static method?
 hhybrid mc/md algo - semi-grand canonical NPT ensemble
 imposed chemical potential difference - desired chemical composition

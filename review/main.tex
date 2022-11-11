@@ -236,16 +236,6 @@ directions and have a Burgers vector $\bm{b} = \frac{1}{2} \langle 110
 \rangle$. It is observed that the dislocation spacing in the GB follow the
 Frank formula.
 
-high-angle excess energy Sig17 - 488 mJ/m2
-kite-shape structural units
-closely spaced edge dislocations - common to FCC metals
-low-angle Sig3601 excess - 127 mJ/m2
-square network of discrete dislocations
-dislocation theory of GBs?
-dislocation lines parallel to 110 direction
-Frank formula?
-distance between parallel GB dislocations?
-
 \begin{figure}
 	\begin{subfigure}{0.59\textwidth}
 		\centering
@@ -263,18 +253,21 @@ distance between parallel GB dislocations?
 	\label{fig:1}
 \end{figure}
 
-Mg segregated
-equi. segregation profiles - averaging atomic fraction of Mg over thin layers
-parallel to the GB - over multiple snapshots after thermodynamic equil.
-segregation much stronger at high-angle
-segregation peak decreases with increasing temperature
-21at.\% for high-angle, 7at.\% for low-angle
-premelting transformation (more than 850 K) - peak broadens near melting
-temperature
-860-870 - premelted GB extends over the entire simulation block - bulk liquid
-phase - solidus temperature - 865 pm 5 K
-low-angle didn't premelt - could be overheated as well - dislocation network
-intact - highly disordered dislocation cores
+Mg segregates to the GB in both the high-angle and the low-angle GB. Figure
+\ref{fig:2} depicts the equilibium distribution of Mg with the atomic disorder
+of the GB structures at 700 K. Equilibrium segregation profiles are obtained by
+averaging Mg content over thin layers of the simulation block parallel to the
+GB. Figure \ref{fig:3} shows the profiles for both GBs averaged over multiple
+snapshots after thermodynamic equilibration. Higher segregation in the
+high-angle GB is observed compared to the low-angle GB. For the high-angle GB,
+the peak of segregation is about 21 at.\%Mg, and for the low-angle GB, it is
+about 7 at.\%Mg. A broadening of the segregation profiles of the high-angle GB
+is also observed for temperatures greater than 850 K. This suggests a
+premelting transformation for the GB. The solidus temperature is estimated to
+be $865 \pm 5$ K since the premelting in the high-angle GB spreads across the
+whole simulation box at the temperature range 860 K - 870 K. No premelting is
+observed in the low-angle GB, and this GB could even be overheated over the
+solidus temperature. The low-angle GB also preserved the dislocation networks.
 
 \begin{figure}
 	\begin{subfigure}{0.49\textwidth}
@@ -310,10 +303,18 @@ intact - highly disordered dislocation cores
 	\label{fig:3}
 \end{figure}
 
-amount of segregation - normalized by area - nm-2 - over multiple snapshots
+The amount of segregation is quantified by using the following equation.
 \begin{align}
-	[N_{Mg}] = N_{Mg} - N \frac{N_{Mg}^{'}}{N^{'}}
+	[N_{Mg}] = N_{Mg} - N \frac{N_{Mg}'}{N'}
 \end{align}
+where $N_{Mg}$ and $N$ are the number of Mg atoms and the number of total atoms
+in a region with the GB, and $N_{Mg}'$ and $N'$ represent similar numbers but
+in a region without the GB. Therefore, $[N_{Mg}]$ can be interpreted as the
+number of excess atoms in the GB compared to the bulk. The chosen regions are
+parallel to the GB place, and $[N_{Mg}]$ is normailzed by this area. Figure
+\ref{fig:4} shows the values of $[N_{Mg}]$ for different temperatures. The unit
+of $[N_{Mg}]$ is atoms per nm$^2$. $[N_{Mg}]$ decreases with increasing
+temperature, and this is corroborated by Figure \ref{fig:3} as well.
 
 \begin{figure}
 	\begin{subfigure}{0.49\textwidth}

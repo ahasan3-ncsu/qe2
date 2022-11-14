@@ -188,30 +188,39 @@ configuration space since $Z$ is unknown.
 
 For Monte Carlo molecular simulations, the Metropolis method is the most widely
 used one. In this method, the position of the particles will be perturbed
-randomly from an initial configuration space. The new configuration will be
-accepted based on the following criterion.
+randomly from an initial configuration space. The new configuration is called a
+trial configuration, and it will be accepted based on the following criterion.
 \begin{align}
 	\text{acc}(o \to n) =
 	\begin{cases}
-		\frac{\mathcal{N}(n)}{\mathcal{N}(o)},  & \mathcal{N}(n) <
-		\mathcal{N}(o) \\ 1, & \mathcal{N}(n) \geq \mathcal{N}(o)
+		\frac{\mathcal{N}(n)}{\mathcal{N}(o)},
+		& \mathcal{N}(n) < \mathcal{N}(o) \\
+		1,
+		& \mathcal{N}(n) \geq \mathcal{N}(o)
 	\end{cases}
 \end{align}
-where $o$ and $n$ denote the old and the new configurations respectively.
+where $o$ and $n$ denote the old and the new configurations respectively. So,
+the transition probability for going from state o to state n becomes
+\begin{align}
+	\pi(o \to n) =
+	\begin{cases}
+		\alpha(o \to n) \frac{\mathcal{N}(n)}{\mathcal{N}(o)},
+		&\mathcal{N}(n) < \mathcal{N}(o) \\
+		\alpha(o \to n),
+		& \mathcal{N}(n) \geq \mathcal{N}(o)
+	\end{cases}
+\end{align}
+Here, $\alpha(o \to n)$ is the underlying matrix of the Markov chain. This
+matrix represent the choice in trial moves and must be symmetric
+\cite{frenkel}.
 
-{\color{cyan}
-write here
-why MC?
-MD sampling limited by slow translational dynamics, e.g., interdiffusion in
-metal alloys
-gcmc - GCMC and MC
-GCMC - insert and delete
-MC - translate and rotate
-atom/swap - default and semi-grand
-default - swap atoms in the simplest sense - no change in composition
-semi-grand - swap to another type - change in composition
-metropolis criterion
-}
+Monte Carlo simulation methods are useful because they can overcome slow
+translational dynamics allow unphysical moves that can overcome kinetic
+barriers. Monte Carlo methods can be used for grand canonical and semi-grand
+ensembles. For a grand canonical ensemble, it means inserting, deleting or
+translating particles at random. For a semi-grand ensemble, it amounts to
+changing the type of a particle and doing so changes the composition of the
+system \cite{kofke, sadigh}.
 
 \subsection{Grain boundary structure, energies and segregation}
 \begin{align}

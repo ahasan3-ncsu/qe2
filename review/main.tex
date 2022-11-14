@@ -161,6 +161,45 @@ at fixed volume ($\Delta \mu VT$) and at fixed pressure ($\Delta \mu PT$)
 \cite{kofke, sadigh}.
 
 \subsection{Monte Carlo simulations}
+For an ensemble of $N$ identical particles, the Boltzmann (or thermal) average
+of an observable $A$ is
+\begin{align}
+	\langle A \rangle
+	= \frac{\int d\bm{p}^N d\bm{r}^N
+	A(\bm{p}^N, \bm{r}^N)
+	\exp[-\beta \mathcal{H}(\bm{p}^N, \bm{r}^N)]}
+	{\int d\bm{p}^N d\bm{r}^N
+	\exp[-\beta \mathcal{H}(\bm{p}^N, \bm{r}^N)]}
+\end{align}
+where $\beta = 1/k_B T$. Due to the dimensionality of the integral, a
+straightforward numerical approach is mostly useless. However, for most
+interatomic potentials, the Boltzmann factor $\exp[-\beta \mathcal{H}]$ is a
+rapidly varying function of particle coordinates. Better numerical techniques,
+such as the Monte Carlo method, can be used to compute thermal averages.
+
+For ease of explanation, let us assume the particles in the ensemble
+do not have any momenta ($\bm{p}$ terms vanish and $\mathcal{H}$ becomes
+$\mathcal{U}$). If we define the configurational part of the partition function
+as $Z \equiv \int d\bm{r}^N \exp[-\beta U(\bm{r}^N)]$, the probability
+distribution of finding the system in a configuration around $\bm{r}^N$ becomes
+$\mathcal{N} (\bm{r}^N) \equiv \frac{\exp [-\beta \mathcal{U}]}{Z}$. Here, we
+only know the relative probability of visiting different points in the
+configuration space since $Z$ is unknown.
+
+For Monte Carlo molecular simulations, the Metropolis method is the most widely
+used one. In this method, the position of the particles will be perturbed
+randomly from an initial configuration space. The new configuration will be
+accepted based on the following criterion.
+\begin{align}
+	\text{acc}(o \to n) =
+	\begin{cases}
+		\frac{\mathcal{N}(n)}{\mathcal{N}(o)},  & \mathcal{N}(n) <
+		\mathcal{N}(o) \\ 1, & \mathcal{N}(n) \geq \mathcal{N}(o)
+	\end{cases}
+\end{align}
+where $o$ and $n$ denote the old and the new configurations respectively.
+
+{\color{cyan}
 write here
 why MC?
 MD sampling limited by slow translational dynamics, e.g., interdiffusion in
@@ -172,6 +211,7 @@ atom/swap - default and semi-grand
 default - swap atoms in the simplest sense - no change in composition
 semi-grand - swap to another type - change in composition
 metropolis criterion
+}
 
 \subsection{Grain boundary structure, energies and segregation}
 \begin{align}

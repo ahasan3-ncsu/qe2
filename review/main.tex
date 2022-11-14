@@ -211,7 +211,7 @@ the transition probability for going from state o to state n becomes
 	\end{cases}
 \end{align}
 Here, $\alpha(o \to n)$ is the underlying matrix of the Markov chain. This
-matrix represent the choice in trial moves and must be symmetric
+matrix represents the choice in trial moves and must be symmetric
 \cite{frenkel}.
 
 Monte Carlo simulation methods are useful because they can overcome slow
@@ -223,19 +223,71 @@ changing the type of a particle and doing so changes the composition of the
 system \cite{kofke, sadigh}.
 
 \subsection{Grain boundary structure, energies and segregation}
+A grain boundary is an interface where two single crystals (grains) of
+different orientation meet in such a way that the material is continuous across
+the interface. Figure \ref{fig:GBs} shows two diffferent types of simple grain
+boundaries. To make a grain boundary between two grains, one of them needs to
+be rotated about an axis $\omega$. If the created GB plane is parallel to the
+rotational axis (also called a tilt axis), a pure tilt boundary is formed. On
+the other hand, if the GB plane is perpendicular to the rotational axis, a pure
+twist boundary is generated. In general, a boundary is a mix of tilt and twist
+components.
+
+Grain boundaries can also be interpreted as sets of dislocations. A pure tilt
+GB is basically an array of parallel edge dislocations, and a pure twist GB is
+a set of parallel screw dislocations. The mean separation between dislocations
+in the GB is given by
+\begin{align}
+	D = \frac{b}{2 \sin (\theta/2)}
+\end{align}
+where $b$ is the norm of the Burgers vector and $\theta$ is the misorientation
+angle. For low-angle grain boundaries, $D \cong \frac{b}{\theta}$ is a good
+approximation \cite{hirth}.
+
+\begin{figure}
+	\begin{subfigure}{0.49\textwidth}
+		\centering
+		\includegraphics[height=5cm]{images/tilt_gb.png}
+		\caption{}
+		\label{fig:tilt}
+	\end{subfigure}
+	\begin{subfigure}{0.49\textwidth}
+		\centering
+		\includegraphics[height=5cm]{images/twist_gb.png}
+		\caption{}
+		\label{fig:twist}
+	\end{subfigure}
+	\caption{
+		Basic types of grain boundaries: (a) a tilt boundary defined by
+		the rotation vector $\omega$ parallel to the boundary plane,
+		and (b) a twist boundary, where $\omega$ is perpendicular to
+		the boundary plane \cite{hirth}.
+	}
+	\label{fig:GBs}
+\end{figure}
+
+To find the ground state of a GB, a technique called the $\gamma$-surface
+method can be employed. In this method, rigid-body translation is applied to
+one of the grains parallel to the GB plane. The total energy is then minimized
+by allowing local atomic displacements and movement of the grains only in the
+direction normal to the GB plane. The partially relaxed GB energy $\gamma$ is
+then a smooth function of the grain displacement parallel to the GB plane, and
+this energy can be plotted as a three-dimensional surface ($\gamma$-surface) or
+a two-dimensional contour plot. After identifying the energy minimum from the
+$\gamma$-surface, the system is relaxed further by allowing arbitrary atomic
+displacements along all three dimensions. The energy calculated after this
+relaxation process corresponds to the ground state structure of the GB
+\cite{mishin, suzuki}.
+
+Langmuir-Mclean isotherm
 \begin{align}
 	\frac{c_{gb}}{\alpha - c_{gb}} = \frac{c}{1 - c}
 	\exp \bigg( - \frac{F_s}{kT} \bigg)
 \end{align}
 
-alternative measure of segregation - Langmuir-McLean segregation isotherm
-Gaussian width centered at the concentration peak
+{\color{cyan}
 explanation of the terms in the equation
-you need to list the table (maybe both tables)
-$F_s$ segregation energy
-segregation energy vs free energy
-free energy includes vibrational and configurational entropies
-free energy of surface segregation
+}
 
 \subsection{Diffusion}
 Diffusion is defined the net movement of an entity (atoms, molecules, etc.).
@@ -278,7 +330,7 @@ This equation can be used for modeling the temperature variation of diffusion
 coefficients as well.
 
 
-\section{Summary of the article}
+\section{Summary of the article \cite{kojuMishin}}
 Hybrid MC/MD simulations are performed in the article of interest to examine
 grain boundary segregation and diffusion in Al-5.5at.\%Mg alloy. Two
 representative grain boundaries, one high-angle tilt GB and one low-angle twist

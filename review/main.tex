@@ -105,7 +105,7 @@ where $\beta = 1/k_B T$. Due to the dimensionality of the integral, a
 straightforward numerical approach is mostly useless. However, for most
 interatomic potentials, the Boltzmann factor $\exp[-\beta \mathcal{H}]$ is a
 rapidly varying function of particle coordinates. Better numerical techniques,
-such as the Monte Carlo method, can take this into account while computing
+such as the Monte Carlo (MC) method, can take this into account while computing
 thermal averages.
 
 For ease of explanation, let us assume the particles in the ensemble
@@ -675,20 +675,53 @@ The results from this work will help inform models for processes such as
 precipitation aging, solute drag, and microcreep.
 
 
-\section{Critique of the article \cite{kojuMishin}}
-{\color{red}
-	write about only what you understand
-}
+\section{Critique}
+The use of hybrid MC/MD simulations in the semi-grand NPT ensemble is a good
+choice by the authors. In this type of hybrid simulations, many more
+configurations can be visited compared to simple MD simulations. Since the
+simulations are performed in the semi-grand ensemble, only atom swaps are
+executed in each MC timestep. However, the authors do not mention the number of
+atom swaps attempted at MC step. The chemical potential difference necessary to
+create the desired composition is also not mentioned. MC swapping instead of
+many different initial MD config.
 
-The use of hybrid MC/MD simulations in the semi-grand canonical NPT ensemble is
-a good choice by the authors. In this type of hybrid simulations, many more
-configurations can be visited compared to simple MD simulations.
-However, the authors do not mention the number of atom swaps the every MC step
-attempts.
+The authors define the GB region rigorously. They make use of the potential
+energy as a function of the coordinate normal to the GB. The peak is then
+considered as the GB center with the width of the peak being the width of the
+GB. Since the peak widths do not change with temperature, the GB widths also
+do not change with temperature. Even then it is good practice to check the GB
+width dependence on other variables.
 
+$\gamma$-surface method is used in this work to find the ground state of the
+GBs. The atomic composition of the initial configuration is not disclosed. If
+we assume that the initial configuration is Al-5.5at.\%Mg, question arises
+about the trasnferability to the systems with segregated GBs. One option might
+be to use the configuration after equilibration as the starting configuration
+for another $\gamma$-surface method iteration.
+
+The authors provide two ways to quantify the GB segregation. One is the excess
+number of Mg atoms per GB area and another is the atomic fraction of Mg in the
+GB. Excess number of Mg atoms per GB area is introduced by the authors and
+makes sense for a 2d planar GB. However, the comparisons across different GBs
+can be invalidated by the differing GB width. That's when atomic fraction can
+be used. The authors cover both bases.
+
+In this work, only two GB structures have been considered - one high-angle and
+one low-angle. The more GB structures, the better. The authors provide good
+reasons - computational cost. Also, they say the results are generic for all
+high-angle and low-angle GBs. However, specific information is missing. What
+about the variability in high-angle GBs in terms of tilt?
+
+Are MC/MD simulations done even after equilibration. Methodology section says
+no, but other sections says yes. Even after equilibrium, they are taking
+multiple snapshots during MC/MD simulations after thermodynamic equilibration.
+Little bit vague about the methods.
+
+What's the reason for cluster elongation? Pre-cursor of intermetallic compunds?
+There's also a miscibility gap? Doesn't mix, that's why forms clusters. Traps
+for diffusion.
 
 \begin{itemize}
-	\item clever use of atomistic simulation
 	\item MC swapping instead of many different initial config
 	\item GB width.
 	\item $\gamma$-surface

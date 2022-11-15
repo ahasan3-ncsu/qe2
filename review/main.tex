@@ -13,7 +13,7 @@ grain-boundary diffusion in Al-Mg alloys" \cite{kojuMishin}}
 \maketitle
 
 \begin{abstract}
-	Al-Mg alloys are an important type of lighweight structural materials
+	Al-Mg alloys are an important type of lightweight structural materials
 	that have applications in many industries. Mg segregation and diffusion
 	in the alloy grain boundaries affect the processing and properties of
 	these alloys. R.K. Koju and Y. Mishin utilized computer simulations to
@@ -31,10 +31,10 @@ Aluminum alloys with Mg as the major alloying element constitute a group of
 alloys with medium strength, high ductility, corrosion resistance, and
 weldability. The applications of Al-Mg alloys include use in marine,
 automotive, and aircraft industries as structural materials due to their high
-strength to weight ratio and comparatively low production cost. The strength of
+strength-to-weight ratio and comparatively low production cost. The strength of
 these alloys is primarily derived from solid solution strengthening by Mg. In
-order to obtain precipitation hardened alloys, higher Mg concentration is
-needed. However, higher Mg content can lead to stress corrosion cracking and
+order to obtain precipitation-hardened alloys, a higher Mg concentration is
+needed. However, high Mg content can lead to stress corrosion cracking and
 other problems \cite{lathabai}. To assess the trade-offs and improve the Al-Mg
 alloys, fundamental knowledge of the effect of Mg on the alloy microstructure
 and properties is needed \cite{kojuMishin}.
@@ -44,12 +44,12 @@ Al grain boundaries (GBs) and modifies the thermodynamic and kinetic properties
 of the material in the process. Mg segregation also increases the thermal
 stability of the grains \cite{devaraj, pun}. The reduction in GB free energy
 and the pinning of GBs by solute drag effect are ascribed to be the reason
-behind this increase in stability. The solute drag effect is in turn attributed
-to the GB diffusion. Mg GB diffusion must be fast enough to move the segregated
-structures along with the GB movement. If the Mg diffusion is too slow, the GB
-breaks away from segregation. Otherwise, if the Mg diffusion is too fast, it
-can lead to coarse microstructure \cite{kojuSolute}. Detailed knowledge of the
-GB segregation and GB diffusion processes is thus necessary.
+behind this increase in stability. The solute drag effect is, in turn,
+attributed to the GB diffusion. Mg GB diffusion must be fast enough to move the
+segregated structures along with the GB movement. If the Mg diffusion is too
+slow, the GB breaks away from segregation. Otherwise, if the Mg diffusion is
+too fast, it can lead to coarse microstructure \cite{kojuSolute}. Detailed
+knowledge of the GB segregation and GB diffusion processes is thus necessary.
 
 Mg diffusion in Al has not been measured experimentally or calculated by
 simulations before. A detailed simulation of Mg segregation and Mg diffusion in
@@ -61,9 +61,9 @@ provide some theoretical background, a summary of the article, and a critique.
 
 
 \section{Theory}
-This section aims to provide brief theoretical background necessary to
-understand the article of interest. Simplified descriptions of molecular
-dynamics, Monte Carlo simulations, statistical ensembles, grain boundary
+This section aims to provide the brief theoretical background necessary to
+understand the article of interest. Simplified descriptions of statistical
+ensembles, Monte Carlo simulations, molecular dynamics, grain boundary
 structure, energies and segregation, and diffusion follow.
 
 \subsection{Statistical ensembles}
@@ -73,20 +73,20 @@ copies are controlled \cite{landau}.
 
 In a microcanonical (NVE) ensemble, the conserved properties are the total
 number of particles $N$, the volume of the system $V$, and the total energy of
-the system $E$. In a canonical (NVT) ensemble, the total of number of particles
+the system $E$. In a canonical (NVT) ensemble, the total number of particles
 $N$, the volume $V$, and the system temperature $T$ are specified. An
 isobaric-isothermal (NPT) ensemble is defined by the constant pressure of the
 system $P$ along with temperature $T$, and the total number of particles $N$. A
 grand canonical ensemble ($\mu$VT) is an ensemble where neither the total
 number of particles nor the energy is constant. The fixed quantities in such an
-ensemble is the temperature $T$ and chemical potential $\mu$ \cite{landau,
+ensemble are the temperature $T$ and chemical potential $\mu$ \cite{landau,
 gibbs, kaplan}.
 
 Lastly, a semi-grand ensemble has a fixed total number of particles, but the
 concentrations of different types of particles in the system can change. In a
 semi-grand ensemble, the differences among chemical potentials of the particle
 species $\Delta \mu$ are constant. Semi-grand ensembles can represent systems
-at fixed volume ($\Delta \mu VT$) and at fixed pressure ($\Delta \mu PT$)
+at fixed volume ($\Delta \mu VT$) and at a fixed pressure ($\Delta \mu PT$)
 \cite{kofke, sadigh}.
 
 \subsection{Monte Carlo simulations}
@@ -118,7 +118,7 @@ configuration space since $Z$ is unknown.
 For Monte Carlo molecular simulations, the Metropolis method is the most widely
 used one. In this method, the position of the particles will be perturbed
 randomly from an initial configuration space. The new configuration is called a
-trial configuration, and it will be accepted based on the following criterion.
+trial configuration, and it is accepted based on the following criterion.
 \begin{align}
 	\text{acc}(o \to n) =
 	\begin{cases}
@@ -174,7 +174,7 @@ respect to atomic displacements.
 \end{align}
 This approach is called classical MD (referred to as only MD from here on).
 Finding a practical and efficient description of the potential energy is crux
-of MD. The interatomic potentials in this case tries to approximate the true
+of MD. The interatomic potentials, in this case, tries to approximate the true
 nature of atomic interactions at the expense of accuracy, the advantage being
 reduced computational cost \cite{marx}.
 
@@ -217,19 +217,19 @@ simulation, the Nos\'{e}-Hoover thermostat is the most popular one
 
 \subsection{Grain boundary structure, energies and segregation}
 A grain boundary is an interface where two single crystals (grains) of
-different orientation meet in such a way that the material is continuous across
-the interface. Figure \ref{fig:GBs} shows two diffferent types of simple grain
-boundaries. To make a grain boundary between two grains, one of them needs to
-be rotated about an axis $\omega$. If the created GB plane is parallel to the
-rotational axis (also called a tilt axis), a pure tilt boundary is formed. On
-the other hand, if the GB plane is perpendicular to the rotational axis, a pure
-twist boundary is generated. In general, a boundary is a mix of tilt and twist
-components.
+different orientations meet in such a way that the material is continuous
+across the interface. Figure \ref{fig:GBs} shows two different types of simple
+grain boundaries. To make a grain boundary between two grains, one of them
+needs to be rotated about an axis $\omega$. If the created GB plane is parallel
+to the rotational axis (also called a tilt axis), a pure tilt boundary is
+formed. On the other hand, if the GB plane is perpendicular to the rotational
+axis, a pure twist boundary is generated. In general, a boundary is a mix of
+tilt and twist components.
 
 Grain boundaries can also be interpreted as sets of dislocations. A pure tilt
-GB is basically an array of parallel edge dislocations, and a pure twist GB is
-a set of parallel screw dislocations. The mean separation between dislocations
-in the GB is given by
+GB is essentially an array of parallel edge dislocations, and a pure twist GB
+is a set of parallel screw dislocations. The mean separation between
+dislocations in the GB is given by
 \begin{align}
 	D = \frac{b}{2 \sin (\theta/2)}
 \end{align}
@@ -273,13 +273,13 @@ relaxation process corresponds to the ground state structure of the GB
 \cite{mishin, suzuki}.
 
 A system containing a GB might want to reduce its total energy by interaction
-of the GB with with other lattice defects, such as solute atoms. Consequently,
-the solute atoms can accumulate in the GBs to such an extent that the GB itself
+of the GB with other lattice defects, such as solute atoms. Consequently, the
+solute atoms can accumulate in the GBs to such an extent that the GB itself
 becomes chemically different from the rest of the system (bulk). This
 phenomenon is important since segregation can change the properties of both the
 GB and the system. The segregation of solute atoms at an interface, such as a
 GB, can be described with the laws of thermodynamics. One such way to describe
-segregation is the Langmuir-Mclean isotherm as given by
+segregation is the Langmuir-Mclean isotherm, as given by
 \begin{align}
 	\frac{c_{gb}}{\alpha - c_{gb}} = \frac{c}{1 - c}
 	\exp \bigg( - \frac{F_s}{kT} \bigg)
@@ -304,14 +304,14 @@ x^2 \rangle}{2\Delta t}$ can be used to estimate the diffusion coefficient
 where $\Delta t$ is the simulation time over which the mean squared
 displacement is calculated \cite{rapaport}.
 
-The diffusion coefficients for metallic systems are known to vary with
+The diffusion coefficients for metallic systems are known to vary with the
 temperature according to the Arrhenius equation \cite{le}.
 \begin{align}
 	D = D_0 \exp \bigg( - \frac{E_a}{k_B T} \bigg)
 \end{align}
-where $D_0$ and $E_a$ are temperature independant constants, and $T$ is
-temperature. Arrhenius originally proposed this equation for reaction rates,
-and argued that the constant $E_a$ should be considered as an energy barrier
+where $D_0$ and $E_a$ are temperature independent constants, and $T$ is
+temperature. Arrhenius originally proposed this equation for reaction rates and
+argued that the constant $E_a$ should be considered as an energy barrier
 (activation energy) for the reaction. The fraction of particles having more
 than $E_a$ kinetic energy can then be calculated from a Maxwell-Boltzmann
 distribution, and its proportional to $e^{- \frac{E_a}{k_B T}}$ \cite{laidler}.
@@ -323,20 +323,20 @@ coefficients as well.
 Hybrid MC/MD simulations are performed in the article of interest to examine
 grain boundary segregation and diffusion in Al-5.5at.\%Mg alloy. Two
 representative grain boundaries, one high-angle tilt GB and one low-angle twist
-GB, are selected for this purpose.
+GB are selected for this purpose.
 
 \subsection{Methodology}
 For simulating the atomic interactions in the Al-My system, a Finnis-Sinclair
 potential developed by Mendelev et al. is used since it provides an accurate
-description of Al-rich part of the phase diagram \cite{mendelev}. LAMMPS is
+description of the Al-rich part of the phase diagram \cite{mendelev}. LAMMPS is
 used to perform MC and MD simulations \cite{lammps}. Structural analysis of the
-simulated systems and visualization are done in OVITO \cite{ovito}.
+simulated systems and visualization is done in OVITO \cite{ovito}.
 
 The high-angle symmetrical tilt GB has a misorientation angle of
 $61.93^{\circ}$. About $1.97 \times 10^6$ atoms are simulated in a $11.79
 \times 11.73 \times 23.67 \; \text{nm}^3$ simulation box for this $\Sigma
 17(530)[001]$ high-angle GB structure. The low-angle GB is a $\Sigma 3601(001)$
-twist boundary, and it has a misoerientation angle of $1.91^{\circ}$. About
+twist boundary, and it has a misorientation angle of $1.91^{\circ}$. About
 $1.72 \times 10^6$ atoms are simulated in a $24.27 \times 24.27 \times 48.56 \;
 \text{nm}^3$ simulation block in this case. For both GB systems, periodic
 boundary conditions are imposed. $\gamma$-surface method is then used to obtain
@@ -346,18 +346,18 @@ To thermodynamically equilibrate the Al-5.5at.\%Mg alloy, a hybrid MC/MD
 algorithm is implemented in the semi-grand NPT ensemble. The composition is
 maintained by adjusting the chemical potential difference of Al and Mg. The MC
 steps are followed by MD steps with an integration timestep of 2 fs. The
-temperature of the system is varies from 350 K to 926 K.
+temperature of the system is varied from 350 K to 926 K.
 
 After equilibration, MD simulations are run in NPT ensembles to calculate
 diffusion coefficients. Temperature is varied from 400 K to 926 K for this
 purpose. Since GB positions can vary due to thermal fluctuations, the
 instantaneous GB position is tracked by locating the peak of the potential
 energy as a function of the coordinate normal to the grain boundary. The width
-of the GB is defined from observing the peak widths. For the high-angle GB,
+of the GB is defined by observing the peak widths. For the high-angle GB,
 the width is $\delta = 1 \; \text{nm}$, and for the low-angle GB, it is $\delta
-= 1.5 \; \text{nm}$. To compute the GB diffusion coeffficients, the mean
-squared displacement values over a period $\Delta t$ ranging from 0.03 ns to
-120 ns. The GB diffusion coefficients $D_x$ and $D_y$ for both Al and Mg are
+= 1.5 \; \text{nm}$. To compute the GB diffusion coefficients, the mean squared
+displacement values are collected over a period $\Delta t$ ranging from 0.03 ns
+to 120 ns. The GB diffusion coefficients $D_x$ and $D_y$ for both Al and Mg are
 then calculated using the Einstein relation (the GB is parallel to the $x-y$
 plane). Al GB self-diffusion coefficient in pure Al and diffusion coefficients
 of Al and Mg in the liquid Al-5.5\%Mg are also calculated utilizing MD
@@ -371,14 +371,14 @@ structural units at 0 K. These shapes are also observed in Cu and Ni
 closely spaced edge dislocations forming the GB.
 
 The low-angle $\sigma 3601$ GB has a smaller excess energy of $127 \; \text{mJ
-m}^{-2}$. This GB exhibits discrete dislocation network of screw dislocations.
-These dislocation lines are parallel to the $\langle 110 \rangle$ family of
-directions and have a Burgers vector $\bm{b} = \frac{1}{2} \langle 110
-\rangle$. It is observed that the dislocation spacing in the GB follow the
+m}^{-2}$. This GB exhibits a discrete dislocation network of screw
+dislocations. These dislocation lines are parallel to the $\langle 110 \rangle$
+family of directions and have a Burgers vector $\bm{b} = \frac{1}{2} \langle
+110 \rangle$. It is observed that the dislocation spacing in the GB follows the
 Frank formula.
 
 Mg segregates to the GB in both the high-angle and the low-angle GB. Figure
-\ref{fig:2} depicts the equilibium distribution of Mg with the atomic disorder
+\ref{fig:2} depicts the equilibrium distribution of Mg with the atomic disorder
 of the GB structures at 700 K. Equilibrium segregation profiles are obtained by
 averaging Mg content over thin layers of the simulation block parallel to the
 GB. Figure \ref{fig:3} shows the profiles for both GBs averaged over multiple
@@ -447,7 +447,7 @@ where $N_{Mg}$ and $N$ are the number of Mg atoms and the number of total atoms
 in a region with the GB, and $N_{Mg}'$ and $N'$ represent similar numbers but
 in a region without the GB. Therefore, $[N_{Mg}]$ can be interpreted as the
 number of excess atoms in the GB compared to the bulk. The chosen regions are
-parallel to the GB place, and $[N_{Mg}]$ is normailzed by this area. Figure
+parallel to the GB place, and $[N_{Mg}]$ is normalized by this area. Figure
 \ref{fig:4} shows the values of $[N_{Mg}]$ for different temperatures. The unit
 of $[N_{Mg}]$ is atoms per nm$^2$. $[N_{Mg}]$ decreases with increasing
 temperature, and this is corroborated by Figure \ref{fig:3} as well.
@@ -480,7 +480,7 @@ follow the Langmuir-McLean segregation isotherm. The GB concentrations of Mg
 are shown in Figure \ref{fig:5} along with the Langmuir-McLean isotherm fits.
 Also, Table \ref{tab:fs} lists the $F_s$ and $\alpha$ values. The negative
 segregation free energy means that the interaction between Mg atoms and the GBs
-have is attractive.
+is attractive.
 
 \begin{table}[ht]
 	\centering
@@ -523,14 +523,14 @@ have is attractive.
 	\label{fig:5}
 \end{figure}
 
-In the high-angle GB structures, Mg clusters are observed, espcially at low
+In the high-angle GB structures, Mg clusters are observed, especially at low
 temperatures. Most of the Mg atoms are randomly distributed in the GB except
-for these clusters. The shape Mg clusters in the high-angle GB are similar to
-linear atomic chains as shown in Figure \ref{fig:6}.
+for these clusters. The shape of Mg clusters in the high-angle GB are similar
+to linear atomic chains as shown in Figure \ref{fig:6}.
 
 \begin{figure}
 	\centering
-	\includegraphics[height=6cm]{images/fig6.jpg}
+	\includegraphics[height=8cm]{images/fig6.jpg}
 	\caption{
 		Mg clusters in the high-angle $\Sigma 17$ tilt GB at 400 K. The
 		GB plane is parallel to the page, and only clusters containing
@@ -633,10 +633,10 @@ structures.
 \subsection{Discussion and conclusions}
 Although only two GBs are simulated due to computational expense, the results
 are generic and valid for all low-angle and high-angle GBs. The low-angle GB
-represents the dislocation networks and the high-angle GB the structurally
+represents the dislocation networks, and the high-angle GB the structurally
 homogeneous cores. Since the retardation of Al diffusion in the presence of Mg
 atoms is observed in the high-angle GB, low-angle GB, and the liquid alloy,
-this can be considered as a general effect. Findings in the article that need
+this can be considered a general effect. Findings in the article that need
 further research include the elongated Mg clusters and their possible
 interaction with point defects, and a probable miscibility gap of the GB
 solution.
@@ -664,19 +664,25 @@ The authors draw the following conclusions:
 		for microstructure stability in Al-Mg alloys. The retardation
 		effect can be attributed to the increase in the activation
 		energies of GB diffusion.
-	\item Mg segregation reduces the anistropic nature of the GB diffusion.
+	\item Mg segregation reduces the anisotropic nature of the GB
+		diffusion.
 	\item Mg diffusion is several orders of magnitude higher in the
 		high-angle GB than in the low-angle GB.
 \end{itemize}
 
 The results from this work will help inform models for processes such as
-precipitation aging, solute drag, microcreep etc.
+precipitation aging, solute drag, and microcreep.
 
 
-\section{Critique}
+\section{Critique of the article \cite{kojuMishin}}
+The use of hybrid MC/MD simulations in the semi-grand canonical NPT ensemble is
+a good choice by the authors. In this type of hybrid simulations, many more
+microstates can be visited compared to simple MD simulations.
+
 \begin{itemize}
-	\item Clever use of atomistic simulation
-	\item GB width
+	\item clever use of atomistic simulation
+	\item MC swapping instead of many different initial config
+	\item GB width.
 	\item $\gamma$-surface
 	\item $[N_{Mg}]$
 	\item Lots of comparisons
@@ -699,16 +705,16 @@ that cited Koju-Mishin.
 The work by Koju et al. \cite{kojuMishin} on Mg GB segregation and GB diffusion
 in Al-Mg alloys is an excellent example of an atomistic study. They employ
 state of the art molecular simulation techniques to obtain properties such as
-Mg segregation free energy and GB diffusion coefficients for two different
-types of GBs. They also provide rationale for why the results obtained from
-only two GBs are representative of all low-angle and high-angle GBs. Along with
-quantitative information, many qualitative observations are also made. These
-observations include premelting of high-angle GBs (liquid-like layer),
-overheating of low-angle GBs, Mg cluster formation in the GBs, elongation of
-said clusters, reduction of diffusion anisotropy through Mg segregation, etc.
-Throughout the article, the authors compare their results to the available
-literature. They also identify the findings that need further research. Barring
-a terse methodology section, this article has done a wonderful job of getting
+Mg segregation free energy and GB diffusion coefficients for two different GBs.
+They also provide rationale for why the results obtained from only two GBs are
+representative of all low-angle and high-angle GBs. Along with quantitative
+information, many qualitative observations are also made. These observations
+include premelting of high-angle GBs (liquid-like layer), overheating of
+low-angle GBs, Mg cluster formation in the GBs, elongation of said clusters,
+reduction of diffusion anisotropy through Mg segregation, etc. Throughout the
+article, the authors compare their results to the available literature. They
+also identify the findings that need further research. Barring a terse
+methodology section, this article has done a wonderful job of getting
 information on some fundamental properties of the Al-Mg alloys.
 
 

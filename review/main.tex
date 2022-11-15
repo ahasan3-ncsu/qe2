@@ -655,16 +655,21 @@ The authors draw the following conclusions:
 	\item Mg segregation is stronger in high-angle GBs than in lower-angle
 		GBs. At lower temperatures, the segregation can exceed 20
 		at.\%Mg.
-	\item Segregation decreases with increasing temperature.
+	\item Segregation decreases with increasing temperature. The GB
+		segregation free energy of Mg is found to be $-0.028$ eV/atom
+		for the high-angle GB and $-0.014$ eV/atom for the low-angle
+		GB.
 	\item Segregated Mg atoms form clusters, and these clusters are
-		elongated towards the tilt axis.
+		elongated towards the tilt axis. The clusters contain around
+		10 to 30 atoms.
 	\item The high-angle GB shows premelting behavior while approaching the
 		solidus line, whereas the low-angle GB does not premelt and can
 		be overheated.
-	\item Mg segregation slows down GB diffusion. This might be responsible
-		for microstructure stability in Al-Mg alloys. The retardation
-		effect can be attributed to the increase in the activation
-		energies of GB diffusion.
+	\item Mg GB diffusion is slower than Al GB self-diffusion, and Mg
+		segregation slows down Al GB diffusion. This might be the
+		reason for microstructure stability in Al-Mg alloys. The
+		retardation effect can be attributed to the increase in the
+		activation energies of GB diffusion in the presence of Mg.
 	\item Mg segregation reduces the anisotropic nature of the GB
 		diffusion.
 	\item Mg diffusion is several orders of magnitude higher in the
@@ -676,13 +681,14 @@ precipitation aging, solute drag, and microcreep.
 
 
 \section{Critique}
-In this work, only two structures have been considered - one high-angle $\Sigma
-17(530)[001]$ GB and one low-angle $\Sigma 3601(001)$ GB. The rationale
-provided by the authors is that atomistic simulations of GB structures are
-computationally expensive. They also state that the results obtained from the
-simulations of the two mentioned GB structures represent all high-angle and
-low-angle GBs. Even if the broad generalization is correct, the study fails to
-detect any variability among different high-angle (or low-angle) GB structures.
+In Koju et al. \cite{kojuMishin}, only two structures have been considered -
+one high-angle $\Sigma 17(530)$ GB and one low-angle $\Sigma 3601(001)$ GB,
+where the tilt axis $[001]$. The rationale provided by the authors is that
+atomistic simulations of GB structures are computationally expensive. They also
+state that the results obtained from the simulations of the two mentioned GB
+structures represent all high-angle and low-angle GBs. Even if the broad
+generalization is correct, the study fails to detect any variability among
+different high-angle (or low-angle) GB structures.
 
 For the high-angle GB and the low-angle GB, $1.97 \times 10^5$ and $1.72 \times
 10^6$ atoms are simulated respectively. The authors do not comment on the size
@@ -691,8 +697,8 @@ chosen sizes are optimal would have been better. Similar arguments can be made
 about the choice of the GB structures. The authors also do not mention the
 twist angle of the low-angle GBs in terms of the crystallographic plane. If we
 assume that the grains are twisted to the planes $(60 \; 1 \; 0)$ and $(60 \;
-\bar{1} \; 0)$ to create the low-angle structure, the misorientation angle, and
-the $\Sigma$ value match.
+\bar{1} \; 0)$ to create the low-angle structure, the misorientation angle of
+$1.91^{\circ}$, and the $\Sigma$ value of $3601$ match.
 
 The use of hybrid MC/MD simulations in the semi-grand NPT ensemble is a good
 choice by the authors. In these types of hybrid simulations, many more
@@ -733,29 +739,31 @@ comparisons across different GB structures.
 
 The segregation free energy of Mg is quantified in this work. The reported
 values suggest that there is an attraction between Mg atoms and the GBs. This
-provides physical reasoning for the Mg segregation observed in the Al-Mg
-alloys. The authors also identified elongated Mg clusters in the high-angle
-GBs, indicating attractive solute-solute interactions in the GB. The elongation
-primarily happens in the direction of the tilt axis. The authors do not provide
-any explanation for this anisotropic behavior. The anisotropy might be
-explained by the asymmetric nature of the high-angle GBs.
+provides physical reasoning for the Mg segregation observed in the Al-Mg alloys
+\cite{guillot, lee, pun, petrik}. The authors also identified elongated Mg
+clusters in the high-angle GBs, indicating attractive solute-solute
+interactions in the GB. The elongation primarily happens in the direction of
+the tilt axis. The authors do not provide any explanation for this anisotropic
+behavior. The anisotropy might be explained by the asymmetric nature of the
+high-angle GBs.
 
 The GB diffusion calculations in the work are done well. The activation
 energies for Al self-diffusion in pure Al GB, and Al and Mg diffusion in Al-Mg
 alloy GB are computed. They explain the retardation of GB diffusion and the
-reduction of diffusion anisotropy based on the activation energies. The authors
-also calculate the GB diffusion coefficients above the alloy solidus
-temperature to validate the observation of premelting in the high-angle GBs and
-overheating in the low-angle GBs.
+reduction of diffusion anisotropy due to Mg segregation based on the activation
+energies. The authors also calculate the GB diffusion coefficients above the
+alloy solidus temperature to validate the observation of premelting in the
+high-angle GBs and overheating in the low-angle GBs.
 
 The authors identify the observations that need further studies. One such
 observation is the elongated Mg clusters. They hypothesize that this clustering
 indicates the onset of the formation of Al-Mg intermetallic compounds. They
 also suggest that the GB solution might have a miscibility gap. Another
 recommended research topic is the interaction of Mg clusters with Mg atoms and
-point defects. Along with the possible future research ideas presented by the
-authors, I would also propose an investigation of the correlation between the
-eccentricity of Mg clusters and the anisotropy in the GB diffusion.
+point defects, such as interstitials and vacancies. Along with the possible
+future research ideas presented by the authors, I would also propose an
+investigation of the correlation between the eccentricity of Mg clusters and
+the anisotropy in the GB diffusion.
 
 
 \section{Conclusions}

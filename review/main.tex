@@ -678,7 +678,7 @@ precipitation aging, solute drag, and microcreep.
 \section{Critique}
 In this work, only two structures have been considered - one high-angle $\Sigma
 17(530)[001]$ GB and one low-angle $\Sigma 3601(001)$ GB. The rationale
-provided by authors is that atomistic simulations of GB structures are
+provided by the authors is that atomistic simulations of GB structures are
 computationally expensive. They also state that the results obtained from the
 simulations of the two mentioned GB structures represent all high-angle and
 low-angle GBs. Even if the broad generalization is correct, the study fails to
@@ -691,7 +691,7 @@ chosen sizes are optimal would have been better. Similar arguments can be made
 about the choice of the GB structures. The authors also do not mention the
 twist angle of the low-angle GBs in terms of the crystallographic plane. If we
 assume that the grains are twisted to the planes $(60 \; 1 \; 0)$ and $(60 \;
-\bar{1} \; 0)$ to create the low-angle structure, the misorientation angle and
+\bar{1} \; 0)$ to create the low-angle structure, the misorientation angle, and
 the $\Sigma$ value match.
 
 The use of hybrid MC/MD simulations in the semi-grand NPT ensemble is a good
@@ -701,13 +701,6 @@ simulations are performed in the semi-grand ensemble, only atom swaps are
 executed in each MC timestep. However, the authors do not mention the number of
 atom swaps attempted at each MC step. The chemical potential difference
 necessary to create the desired composition is also not mentioned.
-
-{\color{cyan}
-Are MC/MD simulations done even after equilibration. Methodology section says
-no, but other sections says yes. Even after equilibrium, they are taking
-multiple snapshots during MC/MD simulations after thermodynamic equilibration.
-Little bit vague about the methods.
-}
 
 $\gamma$-surface method is used in this work to find the ground state of the
 initial GB structures. The atomic composition of the initial configuration is
@@ -738,24 +731,31 @@ Since the atomic fraction of Mg in the GB takes the GB width into account as
 well, it is a better measure of how segregated the GBs are and enables valid
 comparisons across different GB structures.
 
-What's the reason for cluster elongation? Pre-cursor of intermetallic compunds?
-There's also a miscibility gap? Doesn't mix, that's why forms clusters. Traps
-for diffusion.
+The segregation free energy of Mg is quantified in this work. The reported
+values suggest that there is an attraction between Mg atoms and the GBs. This
+provides physical reasoning for the Mg segregation observed in the Al-Mg
+alloys. The authors also identified elongated Mg clusters in the high-angle
+GBs, indicating attractive solute-solute interactions in the GB. The elongation
+primarily happens in the direction of the tilt axis. The authors do not provide
+any explanation for this anisotropic behavior. The anisotropy might be
+explained by the asymmetric nature of the high-angle GBs.
 
-\begin{itemize}
-	\item Lots of comparisons
-	\item Future studies
-	\item Reproducibility
-	\item $\Sigma 3601$
-	\item Frank formula
-	\item Anisotropy vs eccentricity of the clusters
-\end{itemize}
+The GB diffusion calculations in the work are done well. The activation
+energies for Al self-diffusion in pure Al GB, and Al and Mg diffusion in Al-Mg
+alloy GB are computed. They explain the retardation of GB diffusion and the
+reduction of diffusion anisotropy based on the activation energies. The authors
+also calculate the GB diffusion coefficients above the alloy solidus
+temperature to validate the observation of premelting in the high-angle GBs and
+overheating in the low-angle GBs.
 
-{\color{cyan}
-Mg segregation reduces/eliminates diffusion anisotropy in high-angle GB
-why is there eccentricity of the clusters then??? Also, look at the papers
-that cited Koju-Mishin.
-}
+The authors identify the observations that need further studies. One such
+observation is the elongated Mg clusters. They hypothesize that this clustering
+indicates the onset of the formation of Al-Mg intermetallic compounds. They
+also suggest that the GB solution might have a miscibility gap. Another
+recommended research topic is the interaction of Mg clusters with Mg atoms and
+point defects. Along with the possible future research ideas presented by the
+authors, I would also propose an investigation of the correlation between the
+eccentricity of Mg clusters and the anisotropy in the GB diffusion.
 
 
 \section{Conclusions}

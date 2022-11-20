@@ -1,8 +1,10 @@
 \documentclass{beamer}
+\usepackage{amsmath, amssymb, bm}
 \usetheme{CambridgeUS}
 \usecolortheme{beaver}
+\setbeamertemplate{caption}[numbered]
 
-\title[QE 2]{A critical review of ``Atomistic study of grain-boundary
+\title[QE Part 2]{A critical review of ``Atomistic study of grain-boundary
 segregation and grain-boundary diffusion in Al-Mg alloys"}
 \author{ATM Jahid Hasan}
 \institute[]{Department of Nuclear Engineering\\North Carolina State
@@ -10,7 +12,6 @@ University}
 \date{November 22, 2022}
 
 \begin{document}
-
 \frame{\titlepage}
 
 \begin{frame}{Table of Contents}
@@ -19,43 +20,165 @@ University}
 
 
 \section{Introduction}
+\begin{frame}{Introduction}
+	For my QE part 2, I have reviewed the article ``Atomistic study of
+	grain-boundary segregation and grain-boundary diffusion in Al-Mg
+	alloys" by R. K. Koju and Y. Mishin \cite{kojuMishin}.
+	\vfill
 
-\begin{frame}{Intro}
-	Here is the paper I have reviewed.
-	\cite{kojuMishin}
+	This article uses hybrid Monte Carlo/Molecular Dynamics simulations to
+	quantify the segregation of Mg in the Al-5.5at.\%Mg alloy and also the
+	diffusion of the constituent species in the alloy grain boundaries.
+\end{frame}
+\begin{frame}{Why Al-Mg alloys?}
+	Al-Mg alloys have medium strength, high ductility, corrosion
+	resistance, etc. These alloys are used in many industries due to their
+	high strength-to-weight ratio and low production cost \cite{lathabai}.
+	\vfill
+
+	The strength of these alloys are derived from solid solution
+	strengthening by Mg. Higher Mg content can be used for making
+	precipitation-hardened alloys. However, high Mg content can lead to
+	stress corrosion cracking and other problems \cite{liu}.
+	\vfill
+
+	Assessment of the trade-offs is contingent on the knowledge of the
+	effect of Mg in the alloys.
 \end{frame}
 
 
 \section{Theory}
+\begin{frame}{Theoretical background}
+	Brief theoretical background on the following topics:
+	\begin{itemize}
+		\item Statistical ensembles
+		\item Monte Carlo simulations
+		\item Molecular Dynamics
+		\item GB structure and segregation
+		\item Diffusion
+	\end{itemize}
+\end{frame}
 
-\begin{frame}{Background}
-	Theoretical background here.
+\subsection{Statistical ensembles}
+\begin{frame}{Ensembles}
+	A statistical ensemble is a large number (in the limit, infinite) of
+	copies of a system where a small number of properties of the system and
+	each of its copies are controlled \cite{landau}.
+	\vfill
+
+	The controlled properties of the system can be:
+	\begin{itemize}
+		\item N (the number of particles)
+		\item V (volume)
+		\item P (pressure)
+		\item T (temperature)
+		\item H (enthalpy)
+		\item $\mu$ (chemical potential of a species)
+	\end{itemize}
+\end{frame}
+\begin{frame}{Common types of ensembles}
+	Common types of statistical ensembles include:
+	\begin{itemize}
+		\item Microcanonical ensemble (NVE)
+		\item Canonical ensemble (NVT)
+		\item Isothermal-isobaric ensemble (NPT)
+		\item Isoenthalpic-isobaric ensemble (NPH)
+		\item Grand canonical ensemble ($\mu$VT)
+	\end{itemize}
+	\vfill
+
+	Another important ensemble for our case is the \textit{semi-grand}
+	ensemble.
+\end{frame}
+\begin{frame}{Semi-grand ensembles}
+	The composition can change in a semi-grand ensemble.
+	\vfill
+
+	$\Delta \mu$VT or $\Delta \mu$PT
+\end{frame}
+
+\subsection{Monte Carlo simulations}
+\begin{frame}{Mone Carlo simulations}
+	For an ensemble of $N$ identical particles, the Boltzmann (or thermal)
+	average of an observable $A$ is
+	\begin{align}
+		\langle A \rangle
+		= \frac{\int d\bm{p}^N d\bm{r}^N
+		A(\bm{p}^N, \bm{r}^N)
+		\exp[-\beta \mathcal{H}(\bm{p}^N, \bm{r}^N)]}
+		{\int d\bm{p}^N d\bm{r}^N
+		\exp[-\beta \mathcal{H}(\bm{p}^N, \bm{r}^N)]}
+	\end{align}
+	where $\beta = 1/k_B T$.
+	\vfill
+
+	The Boltzmann factor $\exp[-\beta \mathcal{H}]$ is a rapidly varying
+	function of particle coordinates.
+	\vfill
+
+	The Monte Carlo (MC) method can take this into account while computing
+	thermal averages.
+\end{frame}
+\begin{frame}{Monte Carlo simulations}
+	If we define the configurational part of the partition function as $Z
+	\equiv \int d\bm{r}^N \exp[-\beta U(\bm{r}^N)]$, the probability
+	distribution of finding the system in a configuration around $\bm{r}^N$
+	becomes $\mathcal{N} (\bm{r}^N) \equiv \frac{\exp [-\beta
+	\mathcal{U}]}{Z}$. Here, we only know the relative probability of
+	visiting different points in the configuration space since $Z$ is
+	unknown.
+\end{frame}
+
+\subsection{Molecular dynamics}
+\begin{frame}{MD}
+	Classical MD
+\end{frame}
+
+\subsection{GB structure and segregation}
+\begin{frame}{Grain boundary structure and segregation}
+	GB
+\end{frame}
+
+\subsection{Diffusion}
+\begin{frame}{Diffusion}
+	Einstein relation
 \end{frame}
 
 
-\section{Article summary}
-
+\section{Summary of the article}
 \begin{frame}{Summary}
 	Summarize the article here.
 \end{frame}
 
+\subsection{Methodology}
+\begin{frame}{Methodology}
+	Methods here.
+\end{frame}
+
+\subsection{Results and analysis}
+\begin{frame}{Results and analysis}
+	Results here.
+\end{frame}
+
+\subsection{Discussion and conclusions}
+\begin{frame}{D and C}
+	Discussion of the authors here.
+\end{frame}
+
 
 \section{Critique}
-
 \begin{frame}{Critical analysis}
 	Criticize here.
 \end{frame}
 
 
 \section{Conclusions}
-
 \begin{frame}{Conclusions}
 	Conclude here.
 \end{frame}
 
 
 \section*{References}
-
 \begin{frame}[allowframebreaks]{References}
 	\bibliography{ref.bib}
 	\bibliographystyle{unsrt}
@@ -63,7 +186,6 @@ University}
 
 
 \section*{Thanks}
-
 \begin{frame}
 	\centering \Large
 	\emph{Thank you!}

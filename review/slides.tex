@@ -1,4 +1,5 @@
 \documentclass{beamer}
+\usepackage{subcaption}
 \usepackage{amsmath, amssymb, bm}
 \usetheme{CambridgeUS}
 \usecolortheme{beaver}
@@ -30,6 +31,7 @@ University}
 	quantify the segregation of Mg in the Al-5.5at.\%Mg alloy and also the
 	diffusion of the constituent species in the alloy grain boundaries.
 \end{frame}
+
 \begin{frame}{Why Al-Mg alloys?}
 	Al-Mg alloys have medium strength, high ductility, corrosion
 	resistance, etc. These alloys are used in many industries due to their
@@ -76,6 +78,7 @@ University}
 		\item $\mu$ (chemical potential of a species)
 	\end{itemize}
 \end{frame}
+
 \begin{frame}{Common types of ensembles}
 	Common types of statistical ensembles include:
 	\begin{itemize}
@@ -90,6 +93,7 @@ University}
 	Another important ensemble for our case is the \textit{semi-grand}
 	ensemble.
 \end{frame}
+
 \begin{frame}{Semi-grand ensembles}
 	In semi-grand ensembles, the total number of particles (N) is fixed.
 	However, the composition can change. For example, $N_{Al}$ and $N_{Mg}$
@@ -126,6 +130,7 @@ University}
 	The Monte Carlo (MC) method can take this into account while computing
 	thermal averages.
 \end{frame}
+
 \begin{frame}{Probability of configurations}
 	The following content assumes a simplified system where momenta is zero
 	and subsequently $\mathcal{H}$ is simply $\mathcal{U}$.
@@ -142,6 +147,7 @@ University}
 	Here, we only know the relative probability of visiting different
 	points in the configuration space since $Z$ is unknown.
 \end{frame}
+
 \begin{frame}{Metropolis method}
 	In the Metropolis method, the particles are perturbed randomly from an
 	initial configuration space. The new configuration is called a trial
@@ -171,6 +177,7 @@ University}
 	and assumed to be symmetric. This matrix represents the choice in trial
 	moves \cite{frenkel}.
 \end{frame}
+
 \begin{frame}{MC in grand canonical and semi-grand ensembles}
 	Monte Carlo methods can be used for grand canonical and semi-grand
 	ensembles.
@@ -192,7 +199,28 @@ University}
 
 \subsection{GB structure and segregation}
 \begin{frame}{Grain boundary structure and segregation}
-	GB
+	\begin{figure}
+		\begin{subfigure}{0.49\textwidth}
+			\centering
+			\includegraphics[height=4cm]{images/tilt_gb.png}
+			\caption{}
+			\label{fig:tilt}
+		\end{subfigure}
+		\begin{subfigure}{0.49\textwidth}
+			\centering
+			\includegraphics[height=4cm]{images/twist_gb.png}
+			\caption{}
+			\label{fig:twist}
+		\end{subfigure}
+		\caption{
+			Basic types of grain boundaries: (a) a tilt boundary
+			defined by the rotation vector $\omega$ parallel to the
+			boundary plane, and (b) a twist boundary, where
+			$\omega$ is perpendicular to the boundary plane
+			\cite{hirth}.
+		}
+		\label{fig:GBs}
+	\end{figure}
 \end{frame}
 
 \subsection{Diffusion}
@@ -213,12 +241,173 @@ University}
 
 \subsection{Results and analysis}
 \begin{frame}{Results and analysis}
-	Results here.
+	\begin{figure}
+		\begin{subfigure}{0.49\textwidth}
+			\centering
+			\includegraphics[height=5cm]{images/fig2a.jpg}
+			\caption{}
+			\label{fig:2a}
+		\end{subfigure}
+		\begin{subfigure}{0.49\textwidth}
+			\centering
+			\includegraphics[height=5cm]{images/fig2b.jpg}
+			\caption{}
+			\label{fig:2b}
+		\end{subfigure}
+		\caption{
+			GB structures at 700 K. (a) Symmetrical tilt $\Sigma 17
+			(530)[001]$ GB. (b) Top view of the $\Sigma 3601(001)$
+			twist GB.
+		}
+		\label{fig:2}
+	\end{figure}
+\end{frame}
+
+\begin{frame}{Results and analysis}
+	\begin{figure}
+		\begin{subfigure}{0.49\textwidth}
+			\centering
+			\includegraphics[height=4.3cm]{images/fig3a.jpg}
+			\caption{}
+			\label{fig:3a}
+		\end{subfigure}
+		\begin{subfigure}{0.49\textwidth}
+			\centering
+			\includegraphics[height=4.3cm]{images/fig3b.jpg}
+			\caption{}
+			\label{fig:3b}
+		\end{subfigure}
+		\caption{
+			Mg segregation profiles in (a) the high-angle $\Sigma
+			17$ tilt GB and (b) the low-angle $\Sigma 3601$ twist
+			GB for various temperatures.
+		}
+		\label{fig:3}
+	\end{figure}
+\end{frame}
+
+\begin{frame}{Results and analysis}
+	\begin{figure}
+		\begin{subfigure}{0.49\textwidth}
+			\centering
+			\includegraphics[height=4cm]{images/fig4a.jpg}
+			\caption{}
+			\label{fig:4a}
+		\end{subfigure}
+		\begin{subfigure}{0.49\textwidth}
+			\centering
+			\includegraphics[height=4cm]{images/fig4b.jpg}
+			\caption{}
+			\label{fig:4b}
+		\end{subfigure}
+		\caption{
+			Mg segregation as a function of temperature in the
+			Al-5.5\%Mg alloy for (a) the high-angle $\Sigma 17$
+			tilt GB and (b) the low-angle $\Sigma 3601$ twist GB.
+		}
+		\label{fig:4}
+	\end{figure}
+\end{frame}
+
+\begin{frame}{Results and analysis}
+	\begin{figure}
+		\begin{subfigure}{0.49\textwidth}
+			\centering
+			\includegraphics[height=4cm]{images/fig5a.jpg}
+			\caption{}
+			\label{fig:5a}
+		\end{subfigure}
+		\begin{subfigure}{0.49\textwidth}
+			\centering
+			\includegraphics[height=4cm]{images/fig5b.jpg}
+			\caption{}
+			\label{fig:5b}
+		\end{subfigure}
+		\caption{
+			Mg atomic fraction as a function of temperature in the
+			Al-5.5\%Mg alloy for (a) the high-angle $\Sigma 17$
+			tilt GB and (b) the low-angle $\Sigma 3601$ twist GB.
+		}
+		\label{fig:5}
+	\end{figure}
+\end{frame}
+
+\begin{frame}{Results and analysis}
+	\begin{figure}
+		\centering
+		\includegraphics[height=5cm]{images/fig6.jpg}
+		\caption{
+			Mg clusters in the high-angle $\Sigma 17$ tilt GB at
+			400 K. The GB plane is parallel to the page.
+		}
+		\label{fig:6}
+	\end{figure}
+\end{frame}
+
+\begin{frame}{Results and analysis}
+	\begin{figure}
+		\begin{subfigure}{0.49\textwidth}
+			\centering
+			\includegraphics[height=4cm]{images/fig7a.jpg}
+			\caption{}
+			\label{fig:7a}
+		\end{subfigure}
+		\begin{subfigure}{0.49\textwidth}
+			\centering
+			\includegraphics[height=4cm]{images/fig7b.jpg}
+			\caption{}
+			\label{fig:7b}
+		\end{subfigure}
+		\caption{
+			Size and shape of the Mg clusters in the high-angle
+			$\Sigma 17$ tilt GB. (a) Number of clusters of a given
+			size for various temperatures. (b) Eccentricity of the
+			clusters as a function of cluster size.
+		}
+		\label{fig:7}
+	\end{figure}
+\end{frame}
+
+\subsection{Results and analysis}
+\begin{frame}{Results and analysis}
+	\begin{figure}
+		\centering
+		\includegraphics[height=6cm]{images/fig9.jpg}
+		\caption{
+			Arrhenius diagram of GB diffusion coefficients.
+		}
+		\label{fig:9}
+	\end{figure}
 \end{frame}
 
 \subsection{Discussion and conclusions}
-\begin{frame}{D and C}
-	Discussion of the authors here.
+\begin{frame}[allowframebreaks]{Discussion and conclusions}
+	The authors draw the following conclusions:
+	\begin{itemize}
+		\item Mg segregation is stronger in high-angle GBs than in
+			lower-angle GBs. At lower temperatures, the segregation
+			can exceed 20 at.\%Mg.
+		\item Segregation decreases with increasing temperature. The GB
+			segregation free energy of Mg is found to be $-0.028$
+			eV/atom for the high-angle GB and $-0.014$ eV/atom for
+			the low-angle GB.
+		\item Segregated Mg atoms form clusters, and these clusters are
+			elongated towards the tilt axis. The clusters contain
+			around 10 to 30 atoms.
+		\item The high-angle GB shows premelting behavior while
+			approaching the solidus line, whereas the low-angle GB
+			does not premelt and can be overheated.
+		\item Mg GB diffusion is slower than Al GB self-diffusion, and
+			Mg segregation slows down Al GB diffusion. This might
+			be the reason for microstructure stability in Al-Mg
+			alloys. The retardation effect can be attributed to the
+			increase in the activation energies of GB diffusion in
+			the presence of Mg.
+		\item Mg segregation reduces the anisotropic nature of the GB
+			diffusion.
+		\item Mg diffusion is several orders of magnitude higher in the
+			high-angle GB than in the low-angle GB.
+	\end{itemize}
 \end{frame}
 
 

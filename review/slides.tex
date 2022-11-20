@@ -91,10 +91,17 @@ University}
 	ensemble.
 \end{frame}
 \begin{frame}{Semi-grand ensembles}
-	The composition can change in a semi-grand ensemble.
+	In semi-grand ensembles, the total number of particles (N) is fixed.
+	However, the composition can change. For example, $N_{Al}$ and $N_{Mg}$
+	might change, but $N=N_{Al}+N_{Mg}$ will remain constant.
 	\vfill
 
-	$\Delta \mu$VT or $\Delta \mu$PT
+	The difference between the chemical potential ($\Delta \mu$) of the
+	species remains constant in a semi-grand ensemble.
+	\vfill
+
+	Semi-grand ensembles can have controlled volume and temperature
+	($\Delta \mu$VT) or fixed pressure and temperature ($\Delta \mu$PT).
 \end{frame}
 
 \subsection{Monte Carlo simulations}
@@ -112,21 +119,70 @@ University}
 	where $\beta = 1/k_B T$.
 	\vfill
 
-	The Boltzmann factor $\exp[-\beta \mathcal{H}]$ is a rapidly varying
-	function of particle coordinates.
+	For most cases, the Boltzmann factor $\exp[-\beta \mathcal{H}]$ is a
+	rapidly varying function of particle coordinates.
 	\vfill
 
 	The Monte Carlo (MC) method can take this into account while computing
 	thermal averages.
 \end{frame}
-\begin{frame}{Monte Carlo simulations}
-	If we define the configurational part of the partition function as $Z
-	\equiv \int d\bm{r}^N \exp[-\beta U(\bm{r}^N)]$, the probability
-	distribution of finding the system in a configuration around $\bm{r}^N$
-	becomes $\mathcal{N} (\bm{r}^N) \equiv \frac{\exp [-\beta
-	\mathcal{U}]}{Z}$. Here, we only know the relative probability of
-	visiting different points in the configuration space since $Z$ is
-	unknown.
+\begin{frame}{Probability of configurations}
+	The following content assumes a simplified system where momenta is zero
+	and subsequently $\mathcal{H}$ is simply $\mathcal{U}$.
+	\vfill
+
+	If we define $Z \equiv \int d\bm{r}^N \exp[-\beta U(\bm{r}^N)]$, the
+	probability distribution around $\bm{r}^N$ becomes
+	\begin{equation}
+		\mathcal{N} (\bm{r}^N) \equiv \frac{\exp [-\beta
+		\mathcal{U}]}{Z}
+	\end{equation}
+	\vfill
+
+	Here, we only know the relative probability of visiting different
+	points in the configuration space since $Z$ is unknown.
+\end{frame}
+\begin{frame}{Metropolis method}
+	In the Metropolis method, the particles are perturbed randomly from an
+	initial configuration space. The new configuration is called a trial
+	configuration, and it is accepted based on the following criterion.
+	\begin{align}
+		\text{acc}(o \to n) =
+		\begin{cases}
+			\frac{\mathcal{N}(n)}{\mathcal{N}(o)},
+			& \mathcal{N}(n) < \mathcal{N}(o) \\
+			1,
+			& \mathcal{N}(n) \geq \mathcal{N}(o)
+		\end{cases}
+	\end{align}
+	where $o$ and $n$ denote the old and the new configurations
+	respectively. So, the transition probability for going from state o to
+	state n becomes
+	\begin{align}
+		\pi(o \to n) =
+		\begin{cases}
+			\alpha(o \to n) \frac{\mathcal{N}(n)}{\mathcal{N}(o)},
+			&\mathcal{N}(n) < \mathcal{N}(o) \\
+			\alpha(o \to n),
+			& \mathcal{N}(n) \geq \mathcal{N}(o)
+		\end{cases}
+	\end{align}
+	Here, $\alpha(o \to n)$ is the underlying matrix of the Markov chain
+	and assumed to be symmetric. This matrix represents the choice in trial
+	moves \cite{frenkel}.
+\end{frame}
+\begin{frame}{MC in grand canonical and semi-grand ensembles}
+	Monte Carlo methods can be used for grand canonical and semi-grand
+	ensembles.
+	\vfill
+
+	For a grand canonical ensemble, it means inserting, deleting or
+	translating particles at random \cite{frenkel}.
+	\vfill
+
+	For a semi-grand ensemble, it amounts to changing the type of a
+	particle and doing so changes the composition of the system
+	\cite{kofke, sadigh}.
 \end{frame}
 
 \subsection{Molecular dynamics}

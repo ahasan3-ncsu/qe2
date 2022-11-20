@@ -225,7 +225,19 @@ University}
 
 \subsection{Diffusion}
 \begin{frame}{Diffusion}
-	Einstein relation
+	The diffusion coefficient in terms of mean squared displacements of
+	atoms:
+	\begin{align}
+		D_x = \lim_{t \to \infty} \frac{\langle x^2 \rangle}{2 t}
+	\end{align}
+
+	The diffusion coefficients for metallic systems are known to vary with
+	the temperature according to the Arrhenius equation \cite{le}.
+	\begin{align}
+		D = D_0 \exp \bigg( - \frac{E_a}{k_B T} \bigg)
+	\end{align}
+	where $D_0$ and $E_a$ are temperature independent constants, and $T$ is
+	temperature.
 \end{frame}
 
 
@@ -418,13 +430,35 @@ University}
 
 
 \section{Conclusions}
-\begin{frame}{Conclusions}
-	Conclude here.
+\begin{frame}[allowframebreaks]{Conclusions}
+	\begin{itemize}
+		\item The work by Koju et al. is an excellent example of an
+			atomistic study. They employed state of the art
+			molecular simulation techniques to obtain properties
+			such as Mg segregation free energy and GB diffusion
+			coefficients for two different GBs.
+		\item The findings show that Mg segregation is stronger in
+			high-angle GBs than in low-angle ones and that
+			segregation decreases with temperature and causes
+			retardation of GB diffusion.
+		\framebreak
+		\item The observations made in the article include premelting
+			of high-angle GBs (liquid-like layer), overheating of
+			low-angle GBs, Mg cluster formation in the GBs,
+			elongation of said clusters, reduction of diffusion
+			anisotropy through Mg segregation, etc.
+		\item They also identify the findings that need further
+			research.
+		\item Barring a terse methodology section, this article has
+			done a great job of getting information on some
+			fundamental properties of the Al-Mg alloys.
+	\end{itemize}
 \end{frame}
 
 
 \section*{References}
 \begin{frame}[allowframebreaks]{References}
+	\fontsize{8pt}{8}\selectfont
 	\bibliography{ref.bib}
 	\bibliographystyle{unsrt}
 \end{frame}

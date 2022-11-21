@@ -193,12 +193,81 @@ University}
 \end{frame}
 
 \subsection{Molecular dynamics}
-\begin{frame}{MD}
-	Classical MD
+\begin{frame}{Molecular dynamics}
+	Computer simulation technique where the time evolution of a set of
+	interacting atoms is calculated using equations of motion.
+	\begin{align}
+		\bm{F}_i = m \bm{a}_i = m \frac{d^2 \bm{r}_i}{dt^2}
+	\end{align}
+	If the force acting on an atom is known, its movement can be predicted
+	given the initial position and velocity.
+	\vfill
+
+	One way to derive these forces is to compute the gradients of the
+	potential energy of the system with respect to atomic displacements.
+	\begin{align}
+		\bm{F}_i = - \nabla_{\bm{r}_i} V(\bm{r}_1,\ldots,\bm{r}_N)
+	\end{align}
+\end{frame}
+
+\begin{frame}{Interatomic many-body potentials}
+	Few different schemes to construct many-body potentials for metals
+	exist, based fundamentally on the following form.
+	\begin{align}
+		V = \frac{1}{2} \sum_{i=1}^N \sum_{\substack{j=1\\j\ne i}}^N
+		\phi(r_{ij}) + \sum_{i=1}^N F_i(n_i) = \sum_{i=1}^N V_i
+	\end{align}
+	where $\phi(r_{ij})$ is the pairwise interaction potential between
+	atoms $i$ and $j$, $F_i$ is the embedding energy of atom $i$ as a
+	function of a "generalized coordination" $n_i$. This coordination $n_i$
+	is a superposition of contributions from the neighboring atoms of atom
+	$i$, and it can be expressed as $n_i = \sum_{j\ne i} \rho(r_{ij})$
+	\cite{ercolessi, carlsson}.
+\end{frame}
+
+\begin{frame}{Finnis-Sinclair potentials}
+	The Finnis-Sinclair potentials follow the discussed many-body potential
+	model, and the potential energy of an atom $i$ in these potentials can
+	be expressed as
+	\begin{align}
+		V_i = \frac{1}{2} \sum_{\substack{j=1\\j \ne i}}^N \phi_{ij}
+		(r_{ij}) + F_i \bigg( \sum_{\substack{j=1\\j \ne i}}^N
+		\rho_{ij} (r_{ij}) \bigg)
+	\end{align}
+	where $\rho_{ij}$ refers to the density contributed by a neighbor atom
+	$j$ at the site of atom $i$. This density is dependent on both atom $j$
+	and atom $i$, meaning the neighboring atoms will contribute differently
+	to the electron density at an atomic site depending on the identity of
+	the atom present at that atomic site \cite{fs, mendelev}.
+\end{frame}
+
+\begin{frame}{Time integration and thermostatting}
+	After defining the interactions among atoms through a potential,
+	velocity-Verlet integration scheme can be used to get new positions and
+	velocities of atoms \cite{verlet, tuckerman}.
+	\vfill
+
+	MD simulations are mainly done in the microcanonical ensemble. In
+	practical situations, the Nos\'{e}-Hoover thermostat can be used to
+	simulate systems with constant temperature \cite{hoover}.
 \end{frame}
 
 \subsection{GB structure and segregation}
-\begin{frame}{Grain boundary structure and segregation}
+\begin{frame}{Definition}
+	A grain boundary is an interface where two single crystals (grains) of
+	different orientations meet in such a way that the material is
+	continuous across the interface.
+	\vfill
+
+	To make a grain boundary between two grains, one of them needs to be
+	rotated about an axis $\omega$.
+	\vfill
+
+	Two types of GBs can be formed depending on the relative orientation of
+	the GB plane and the rotational axis $\omega$.
+\end{frame}
+
+\begin{frame}{Types of grain boundaries}
 	\begin{figure}
 		\begin{subfigure}{0.49\textwidth}
 			\centering
@@ -221,6 +290,39 @@ University}
 		}
 		\label{fig:GBs}
 	\end{figure}
+\end{frame}
+
+\begin{frame}{$\gamma$-surface method}
+	In this method, rigid-body translation is applied to one of the grains
+	parallel to the GB plane. The total energy is then minimized by
+	allowing local atomic displacements and movement of the grains only in
+	the direction normal to the GB plane.
+	\vfill
+
+	The partially relaxed GB energy $\gamma$ can be plotted as a
+	three-dimensional surface ($\gamma$-surface). The minimum is determined
+	from this surface.
+	\vfill
+
+	The system is relaxed further by allowing arbitrary atomic
+	displacements along all three dimensions. The energy calculated after
+	this relaxation process corresponds to the ground state structure of
+	the GB \cite{mishin, suzuki}.
+\end{frame}
+
+\begin{frame}{Langmuir-McLean segregation isotherm}
+	The segregation of solute atoms at an interface, such as a GB, can be
+	described with the laws of thermodynamics. One such way to describe
+	segregation is the Langmuir-Mclean isotherm, as given by
+	\begin{align}
+		\frac{c_{gb}}{\alpha - c_{gb}} = \frac{c}{1 - c}
+		\exp \bigg( - \frac{F_s}{kT} \bigg)
+	\end{align}
+	where $c_{gb}$ and $c$ is the atomic fraction of the solute in the GB
+	and in the system respectively, $F_s$ is the segregation free energy
+	per atom, $\alpha$ is the fraction of GB sites filled by solute atoms
+	when segregation is fully saturated, and $k$ is the Boltzmann's
+	constant \cite{lejcek, lejcekBook}.
 \end{frame}
 
 \subsection{Diffusion}

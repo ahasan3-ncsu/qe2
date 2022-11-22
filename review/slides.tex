@@ -1,5 +1,5 @@
 \documentclass{beamer}
-\usepackage{subcaption}
+\usepackage{booktabs, subcaption}
 \usepackage{amsmath, amssymb, bm}
 \usetheme{CambridgeUS}
 \usecolortheme{beaver}
@@ -292,6 +292,21 @@ University}
 	\end{figure}
 \end{frame}
 
+\begin{frame}{GB as dislocations}
+	Grain boundaries can also be interpreted as sets of dislocations. A
+	pure tilt GB is essentially an array of parallel edge dislocations, and
+	a pure twist GB is a set of parallel screw dislocations.
+	\vfill
+
+	The mean separation between dislocations in the GB is given by
+	\begin{align}
+		D = \frac{b}{2 \sin (\theta/2)}
+	\end{align}
+	where $b$ is the norm of the Burgers vector and $\theta$ is the
+	misorientation angle. For low-angle grain boundaries, $D \cong
+	\frac{b}{\theta}$ is a good approximation \cite{hirth}.
+\end{frame}
+
 \begin{frame}{$\gamma$-surface method}
 	In this method, rigid-body translation is applied to one of the grains
 	parallel to the GB plane. The total energy is then minimized by
@@ -344,17 +359,79 @@ University}
 
 
 \section{Summary of the article}
-\begin{frame}{Summary}
-	Summarize the article here.
+\begin{frame}{Article summary}
+	A summary on the following article sections:
+	\begin{itemize}
+		\item Methodology
+		\item Results and analysis
+		\item Discussion and conclusions
+	\end{itemize}
 \end{frame}
 
 \subsection{Methodology}
-\begin{frame}{Methodology}
-	Methods here.
+\begin{frame}{Used potential and tools}
+	A Finnis-Sinclair potential developed by Mendelev et al. is used since
+	it provides an accurate description of the Al-rich part of the phase
+	diagram \cite{mendelev}.
+	\vfill
+	
+	LAMMPS (Large-scale Atomic/Molecular Massively Parallel Simulator) is
+	used to perform MC and MD simulations \cite{lammps}.
+	\vfill
+	
+	Structural analysis of the simulated systems and visualization is done
+	in OVITO (Open Visualization tool) \cite{ovito}.
+\end{frame}
+
+\begin{frame}{Choice of GBs}
+	Two GBs are studied:
+	\begin{itemize}
+		\item One high-angle GB: $\Sigma 17(530)[001]$. About $1.97
+			\times 10^6$ atoms are simulated in a $11.79 \times
+			11.73 \times 23.67 \; \text{nm}^3$ simulation box.
+		\item One low-angle GB: $\Sigma 3601(001)$. About $1.72 \times
+			10^6$ atoms are simulated in a $24.27 \times 24.27
+			\times 48.56 \; \text{nm}^3$ simulation block.
+	\end{itemize}
+	\vfill
+
+	For both GB systems, periodic boundary conditions are imposed.
+	\vfill
+
+	$\gamma$-surface method is then used to obtain the closest
+	approximation of the ground state of the GBs.
+\end{frame}
+
+\begin{frame}{Implementation of MC/MD}
+	A hybrid MC/MD algorithm is implemented in the semi-grand NPT ensemble.
+	\vfill
+
+	The composition is maintained by adjusting the chemical potential
+	difference of Al and Mg.
+	\vfill
+
+	Each MC step is followed by 250 MD steps. An integration timestep of 2
+	fs is used. Temperature is varied from 350 K to 926 K.
+\end{frame}
+
+\begin{frame}{Locating the GBs}
+	GB diffusion is studied using NPT MD simulations only for a temperature
+	range of 400 K - 926 K.
+	\vfill
+
+	GB positions can vary due to thermal fluctuations.
+	\vfill
+
+	GB position is tracked by locating the peak of the potential energy as
+	a function of the coordinate normal to the grain boundary.
+	\vfill
+
+	For the high-angle GB, the width is $\delta = 1 \; \text{nm}$, and for
+	the low-angle GB, it is $\delta = 1.5 \; \text{nm}$.
 \end{frame}
 
 \subsection{Results and analysis}
-\begin{frame}{Results and analysis}
+\begin{frame}{GB structures}
 	\begin{figure}
 		\begin{subfigure}{0.49\textwidth}
 			\centering
@@ -377,7 +454,7 @@ University}
 	\end{figure}
 \end{frame}
 
-\begin{frame}{Results and analysis}
+\begin{frame}{Segregation profiles}
 	\begin{figure}
 		\begin{subfigure}{0.49\textwidth}
 			\centering
@@ -400,7 +477,18 @@ University}
 	\end{figure}
 \end{frame}
 
-\begin{frame}{Results and analysis}
+\begin{frame}{Quantifying segregation}
+	The amount of segregation is quantified by using the following
+	equation.
+	\begin{align}
+		[N_{Mg}] = N_{Mg} - N \frac{N_{Mg}'}{N'}
+	\end{align}
+	where $N_{Mg}$ and $N$ are the number of Mg atoms and the number of
+	total atoms in a region with the GB, and $N_{Mg}'$ and $N'$ represent
+	similar numbers but in a region without the GB.
+\end{frame}
+
+\begin{frame}{Segregation vs temperature}
 	\begin{figure}
 		\begin{subfigure}{0.49\textwidth}
 			\centering
@@ -423,7 +511,32 @@ University}
 	\end{figure}
 \end{frame}
 
-\begin{frame}{Results and analysis}
+\begin{frame}{Quantifying segregation}
+	Segregation can also be described by averaging the atomic fraction of
+	Mg atoms over the GB width. The GB concentrations are expected to
+	follow the Langmuir-McLean segregation isotherm.
+	\vfill
+
+	\begin{table}[ht]
+	\centering
+	\caption{
+		Segregation free energy and the fraction of available
+		segregation sites from the Langmuir-McLean model fits to the
+		simulation results.
+	}
+	\label{tab:fs}
+	\begin{tabular}{ccc}
+	\toprule
+	Grain boundary             & $F_s (eV)$         & $\alpha$          \\
+	\midrule
+	$\Sigma 17(530)[001]$ tilt & $-0.281 \pm 0.004$ & $0.166 \pm 0.001$ \\
+	$\Sigma 3601(001)$ twist   & $-0.014 \pm 0.001$ & $0.891 \pm 0.021$ \\
+	\bottomrule
+	\end{tabular}
+	\end{table}
+\end{frame}
+
+\begin{frame}{Langmuir-McLean isotherms}
 	\begin{figure}
 		\begin{subfigure}{0.49\textwidth}
 			\centering
@@ -446,7 +559,7 @@ University}
 	\end{figure}
 \end{frame}
 
-\begin{frame}{Results and analysis}
+\begin{frame}{Mg clusters in GBs}
 	\begin{figure}
 		\centering
 		\includegraphics[height=5cm]{images/fig6.jpg}
@@ -458,7 +571,22 @@ University}
 	\end{figure}
 \end{frame}
 
-\begin{frame}{Results and analysis}
+\begin{frame}{Cluster elongation}
+	These clusters are elongated towards the tilt axis. This elongation is
+	quantified by the eccentricity parameter.
+	\begin{align}
+		e = \sqrt{1 - \frac{1}{2} \bigg( \frac{l_y}{l_x} \bigg)^2
+		- \frac{1}{2} \bigg( \frac{l_z}{l_x} \bigg)^2}
+	\end{align}
+	where $l_x$ is the cluster dimension along the tilt axis, and $l_y$ and
+	$l_z$ are the two other perpendicular directions.
+	\vfill
+
+	The cluster elongation increases with cluster size and decreases with
+	temperature.
+\end{frame}
+
+\begin{frame}{Size and shape of the clusters}
 	\begin{figure}
 		\begin{subfigure}{0.49\textwidth}
 			\centering
@@ -482,8 +610,7 @@ University}
 	\end{figure}
 \end{frame}
 
-\subsection{Results and analysis}
-\begin{frame}{Results and analysis}
+\begin{frame}{Diffusion coefficients}
 	\begin{figure}
 		\centering
 		\includegraphics[height=6cm]{images/fig9.jpg}

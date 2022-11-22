@@ -656,8 +656,124 @@ University}
 
 
 \section{Critique}
-\begin{frame}{Critical analysis}
-	Criticize here.
+\begin{frame}{Critical analysis I}
+	In Koju et al. \cite{kojuMishin}, only two structures have been
+	considered - one high-angle $\Sigma 17(530)$ GB and one low-angle
+	$\Sigma 3601(001)$ GB, where the tilt axis $[001]$.
+	\vfill
+
+	The authors state that the results obtained from the simulations of the
+	two mentioned GB structures represent all high-angle and low-angle GBs.
+	\vfill
+
+	Even if the generalization is correct, the study fails to detect any
+	variability among different high-angle (or low-angle) GB structures.
+\end{frame}
+
+\begin{frame}{Critical analysis II}
+	The authors do not comment on the size of the simulated systems. Any
+	reference or demonstration indicating that the chosen sizes are optimal
+	would have been better.
+	\vfill
+
+	Similar arguments can be made about the choice of the GB structures.
+	The authors also do not mention the twist angle of the low-angle GBs in
+	terms of the crystallographic plane.
+	\vfill
+
+	If we assume that the grains are
+	twisted to the planes $(60 \; 1 \; 0)$ and $(60 \; \bar{1} \; 0)$ to
+	create the low-angle structure, the misorientation angle of
+	$1.91^{\circ}$, and the $\Sigma$ value of $3601$ match.
+\end{frame}
+
+\begin{frame}{Critical analysis III}
+	The use of hybrid MC/MD simulations in the semi-grand NPT ensemble is a
+	good choice by the authors. In these types of hybrid simulations, many
+	more configurations can be visited compared to simulations with only
+	MD.
+	\vfill
+
+	Since the simulations are performed in the semi-grand ensemble, only
+	atom swaps are executed in each MC timestep. However, the authors do
+	not mention the number of atom swaps attempted at each MC step. The
+	chemical potential difference necessary to create the desired
+	composition is also not mentioned.
+\end{frame}
+
+\begin{frame}{Critical analysis IV}
+	$\gamma$-surface method is used in this work to find the ground state
+	of the initial GB structures. The atomic composition of the initial
+	configuration is not disclosed.
+	\vfill
+
+	If we assume that the initial structure is made of homogeneous
+	Al-5.5at.\%Mg, a question arises about the transferability of the
+	ground state calculations to the systems with segregated GBs.
+	\vfill
+
+	One way to resolve this issue would be to use the configuration after
+	the equilibration run of one simulation as the starting configuration
+	for a second application of the $\gamma$-surface method.
+\end{frame}
+
+\begin{frame}{Critical analysis V}
+	The authors define the GB region rigorously. To account for GB
+	variation due to thermal fluctuations, they make use of potential
+	energy as a function of the coordinate normal to the GB.
+	\vfill
+
+	If the authors assumed a constant GB region without relying on
+	meticulous analysis, they could have introduced errors in the
+	calculated per-atom quantities.
+\end{frame}
+
+\begin{frame}{Critical analysis VI}
+	The authors provide two ways to quantify GB segregation. One is the
+	excess number of Mg atoms per GB area $[N_{Mg}]$, and another is the
+	atomic fraction of Mg in the GB $c_{gb}$.
+	\vfill
+
+	The formalism for the excess number of Mg atoms per GB area is
+	introduced by the authors. Different types of GBs can have different GB
+	widths, making the comparisons across different GBs invalid using this
+	metric.
+	\vfill
+
+	Since the atomic fraction of Mg in the GB takes the GB width into
+	account as well, it is a better measure of how segregated the GBs are
+	and enables valid comparisons across different GB structures.
+\end{frame}
+
+\begin{frame}{Critical analysis VII}
+	The GB diffusion calculations in the work are done well. The activation
+	energies for Al self-diffusion in pure Al GB, and Al and Mg diffusion
+	in Al-Mg alloy GB are computed.
+	\vfill
+
+	They explain the retardation of GB diffusion and the reduction of
+	diffusion anisotropy due to Mg segregation based on the activation
+	energies.
+	\vfill
+
+	The authors also calculate the GB diffusion coefficients above the
+	alloy solidus temperature to validate the observation of premelting in
+	the high-angle GBs and overheating in the low-angle GBs.
+\end{frame}
+
+\begin{frame}{Critical analysis VIII}
+	The authors identify the following areas that need further studies:
+	\begin{itemize}
+		\item Elongation of Mg clusters
+		\item GB solution miscibility gap
+		\item Interaction of Mg clusters with Mg atoms and point
+			defects
+	\end{itemize}
+	\vfill
+
+	Along with the possible future research ideas presented by the authors,
+	I would also propose an investigation of the correlation between the
+	eccentricity of Mg clusters and the anisotropy in the GB diffusion.
 \end{frame}
 
 
